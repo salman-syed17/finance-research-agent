@@ -44,8 +44,8 @@ def _user_agent():
     return value
 
 
-def _get_json(url):
-    """Fetch a JSON page from the SEC, politely."""
+def _get(url):
+    """Fetch a page from the SEC, politely, and return the response."""
     global _last_request_time
 
     wait = MIN_SECONDS_BETWEEN_REQUESTS - (time.time() - _last_request_time)
@@ -71,11 +71,21 @@ def _get_json(url):
         raise EdgarError(f"EDGAR has no page at {url} (HTTP 404).")
     if not response.ok:
         raise EdgarError(f"The SEC returned HTTP {response.status_code} for {url}.")
+    return response
 
+
+def _get_json(url):
+    """Fetch a JSON page from the SEC."""
+    response = _get(url)
     try:
         return response.json()
     except ValueError:
         raise EdgarError(f"The SEC returned something that was not JSON for {url}.")
+
+
+def get_document(url):
+    """Fetch a filing document (a web page) and return its HTML as text."""
+    return _get(url).content.decode("utf-8", errors="replace")
 
 
 def _load_tickers():

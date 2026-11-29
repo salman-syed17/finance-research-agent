@@ -4,9 +4,10 @@ An AI agent that answers questions about US public companies using their own
 SEC filings. Every claim it makes must cite the filing and section it came from,
 and when the filings do not say, it says so instead of guessing.
 
-**Status:** Early. So far it can turn a ticker into a company and list its recent
-annual (10-K) and quarterly (10-Q) reports from SEC EDGAR. The agent itself comes
-next.
+**Status:** Early. It can look up a company, find its recent annual (10-K) and
+quarterly (10-Q) reports on SEC EDGAR, split a report into its numbered sections,
+search inside it, and answer questions from it in a terminal chat. Strict citation
+checks, calculations from structured data, and a web interface are still to come.
 
 **How it was built:** with Claude as a pair programmer. Claude drafts the code,
 the prompt and the tests; I set up the environment, run and debug each stage, and
@@ -21,7 +22,7 @@ than from a language model's arithmetic.
 
 It does not give investment advice or predict prices.
 
-## Try the first piece
+## Try what exists so far
 
 ```
 python -m venv .venv
@@ -29,7 +30,13 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env         (then fill in the values)
 python edgar.py AAPL           (lists Apple's recent 10-K and 10-Q filings)
+python filings.py AAPL         (outline of Apple's latest 10-K, section by section)
+python filings.py AAPL "Item 1A"   (the start of its Risk Factors section)
+python agent.py                (chat with the agent in the terminal)
 python test_edgar.py           (offline checks, no internet needed)
+python test_filings.py
+python test_tools.py
+python test_agent.py
 ```
 
 The SEC needs a contact line on every request. Put your app name and email in
