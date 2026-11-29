@@ -34,13 +34,3 @@ python test_edgar.py           (offline checks, no internet needed)
 
 The SEC needs a contact line on every request. Put your app name and email in
 `SEC_USER_AGENT` in `.env`.
-
-## Roadmap
-
-- [x] 1. Project setup and EDGAR lookup
-- [ ] 2. Read filings and extract sections
-- [ ] 3. The agent loop
-- [ ] 4. Citations, and refusing to guess
-- [ ] 5. Numbers from structured data and a calculator
-- [ ] 6. Evaluation set
-- [ ] 7. Web demo and write-up
