@@ -73,9 +73,15 @@ def test_no_items_gives_an_empty_result():
     assert len(split_sections("Just a paragraph with no items.", "10-K")) == 0
 
 
+def test_page_footers_are_removed():
+    html = "<p>Real sentence.</p><p>Apple Inc. | 2026 Form 10-K | 5</p><p>Next sentence.</p>"
+    assert html_to_text(html) == "Real sentence.\nNext sentence."
+
+
 if __name__ == "__main__":
     test_text_conversion_cleans_the_page()
+    test_page_footers_are_removed()
     test_finds_each_item_and_skips_the_table_of_contents()
     test_ten_q_labels_include_the_part()
     test_no_items_gives_an_empty_result()
-    print("All 4 checks passed.")
+    print("All 5 checks passed.")

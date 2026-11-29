@@ -6,8 +6,10 @@ and when the filings do not say, it says so instead of guessing.
 
 **Status:** Early. It can look up a company, find its recent annual (10-K) and
 quarterly (10-Q) reports on SEC EDGAR, split a report into its numbered sections,
-search inside it, and answer questions from it in a terminal chat. Strict citation
-checks, calculations from structured data, and a web interface are still to come.
+search inside it, and answer questions from it in a terminal chat. Every answer
+must cite a filing section with a word-for-word quote, and code checks that the quote
+really appears in that section (it proves the quote is real, not that it supports the
+claim). Calculations from structured data and a web interface are still to come.
 
 **How it was built:** with Claude as a pair programmer. Claude drafts the code,
 the prompt and the tests; I set up the environment, run and debug each stage, and
@@ -36,6 +38,7 @@ python agent.py                (chat with the agent in the terminal)
 python test_edgar.py           (offline checks, no internet needed)
 python test_filings.py
 python test_tools.py
+python test_citations.py
 python test_agent.py
 ```
 

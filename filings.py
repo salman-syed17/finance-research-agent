@@ -44,6 +44,10 @@ PART_LINE = re.compile(r"^part\s+(iv|iii|ii|i)\b", re.IGNORECASE)
 MAX_HEADING_LENGTH = 160
 
 
+# Page footers such as "Apple Inc. | 2026 Form 10-K | 5" are noise in the text.
+PAGE_FOOTER = re.compile(r"\|\s*\d{4}\s+Form\s+10-[KQ]\s*\|\s*\d+\s*$", re.IGNORECASE)
+
+
 def html_to_text(html):
     """Turn a filing's HTML into plain text, one paragraph or table row per line."""
     soup = BeautifulSoup(html, "lxml")
@@ -65,7 +69,7 @@ def html_to_text(html):
     lines = []
     for line in raw.split("\n"):
         line = re.sub(r"\s+", " ", line).strip()
-        if line:
+        if line and not PAGE_FOOTER.search(line):
             lines.append(line)
     return "\n".join(lines)
 

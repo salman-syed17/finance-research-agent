@@ -70,7 +70,81 @@ def test_stops_after_the_step_limit():
     assert "ran out of steps" in answer
 
 
+def _use(name, tool_input, tid="t"):
+    return ([Block(type="tool_use", id=tid, name=name, input=tool_input)], "tool_use")
+
+
+def _say(text):
+    return ([Block(type="text", text=text)], "end_turn")
+
+
+def test_accepted_submission_ends_the_loop():
+    client = FakeClient(
+        [
+            _use("read_section", {"x": 1}, "a"),
+            _use("submit_answer", {"answer": "Fact [1]."}, "b"),
+            _say("should never be asked for"),
+        ]
+    )
+
+    def execute(name, tool_input):
+        if name == "submit_answer":
+            return {"accepted": True, "rendered": "Fact [1].\n\nSources\n[1] ..."}
+        return {"text": "..."}
+
+    messages = [{"role": "user", "content": "q"}]
+    answer = agent.run_agent(messages, execute=execute, client=client, verbose=False)
+    assert answer.startswith("Fact [1].")
+    assert client.messages.calls == 2
+    assert messages[-1]["role"] == "assistant"
+    roles = [m["role"] for m in messages]
+    assert all(a != b for a, b in zip(roles, roles[1:]))
+
+
+def test_plain_text_after_reading_triggers_a_reminder():
+    client = FakeClient(
+        [
+            _use("read_section", {}, "a"),
+            _say("plain answer"),
+            _use("submit_answer", {"answer": "ok"}, "b"),
+        ]
+    )
+
+    def execute(name, tool_input):
+        return {"accepted": True, "rendered": "ok"} if name == "submit_answer" else {}
+
+    messages = [{"role": "user", "content": "q"}]
+    answer = agent.run_agent(messages, execute=execute, client=client, verbose=False)
+    assert answer == "ok"
+    assert "submit_answer" in messages[4]["content"]
+
+
+def test_unchecked_text_is_labelled_after_reminders_run_out():
+    client = FakeClient([_use("read_section", {}, "a")] + [_say("plain answer")] * 3)
+    answer = agent.run_agent(
+        [{"role": "user", "content": "q"}], execute=lambda n, i: {}, client=client, verbose=False
+    )
+    assert answer.startswith("(Unchecked")
+    assert answer.endswith("plain answer")
+
+
+def test_three_rejections_return_a_warning():
+    bad = {"accepted": False, "problems": ["Citation [1]: quote not found."]}
+    client = FakeClient([_use("submit_answer", {"answer": "Claim [1]."}, f"s{i}") for i in range(5)])
+    answer = agent.run_agent(
+        [{"role": "user", "content": "q"}], execute=lambda n, i: bad, client=client, verbose=False
+    )
+    assert client.messages.calls == 3
+    assert "could not be verified" in answer
+    assert "quote not found" in answer
+    assert "Claim [1]." in answer
+
+
 if __name__ == "__main__":
     test_runs_a_tool_then_returns_the_answer()
     test_stops_after_the_step_limit()
-    print("All 2 checks passed.")
+    test_accepted_submission_ends_the_loop()
+    test_plain_text_after_reading_triggers_a_reminder()
+    test_unchecked_text_is_labelled_after_reminders_run_out()
+    test_three_rejections_return_a_warning()
+    print("All 6 checks passed.")
