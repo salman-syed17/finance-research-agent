@@ -1,0 +1,15 @@
+# Secrets - never commit your API key or contact details
+.env
+.streamlit/secrets.toml
+
+# Python
+.venv*/
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+
+# Downloaded filings and logs
+cache/
+logs/
