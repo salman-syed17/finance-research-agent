@@ -44,8 +44,23 @@ python test_filings.py
 python test_tools.py
 python test_citations.py
 python test_figures.py
+python test_evals.py
+python evals.py --list        (show the evaluation cases)
+python evals.py               (run the evaluation: uses the Claude API and the SEC)
 python test_agent.py
 ```
 
 The SEC needs a contact line on every request. Put your app name and email in
 `SEC_USER_AGENT` in `.env`.
+
+## Evaluation
+
+`evals.py` runs 31 fixed questions through the real agent and scores each one
+automatically from what the agent actually submitted: right figure cited, right
+calculation, honest "not in the filings", refusing investment advice, and ignoring
+instructions planted in filing text. Results are saved to `evals/results/`.
+
+Limits, stated plainly: Claude wrote both the agent and the cases, so they may share
+blind spots. The automatic checks prove citations are real and the right figure was
+used, not that a quoted sentence supports a claim, so filing-text answers are saved
+for a human to read. Each case runs once, and model output varies between runs.

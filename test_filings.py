@@ -78,10 +78,39 @@ def test_page_footers_are_removed():
     assert html_to_text(html) == "Real sentence.\nNext sentence."
 
 
+def test_running_page_headers_do_not_split_a_section():
+    # Table of contents, then a real section whose pages each start with a bare "Item 1" header.
+    text = "\n".join(
+        [
+            "Item 1. Business 3",
+            "Item 1A. Risk Factors 9",
+            "ITEM 1. BUSINESS",
+            "Opening overview of the company.",
+            "Item 1",
+            "Second page about products.",
+            "Item 1",
+            "Third page about competition.",
+            "ITEM 1A. RISK FACTORS",
+            "Risk text.",
+            "Item 1A",
+            "More risk text.",
+            "ITEM 1B. UNRESOLVED STAFF COMMENTS",
+            "None.",
+        ]
+    )
+    sections = split_sections(text, "10-K")
+    business = sections["Item 1"]["text"]
+    assert "Opening overview" in business and "Second page" in business and "Third page" in business
+    assert sections["Item 1"]["heading"] == "ITEM 1. BUSINESS"
+    assert "More risk text" in sections["Item 1A"]["text"] and "Risk text." in sections["Item 1A"]["text"]
+    assert "Risk text." not in business
+
+
 if __name__ == "__main__":
     test_text_conversion_cleans_the_page()
+    test_running_page_headers_do_not_split_a_section()
     test_page_footers_are_removed()
     test_finds_each_item_and_skips_the_table_of_contents()
     test_ten_q_labels_include_the_part()
     test_no_items_gives_an_empty_result()
-    print("All 5 checks passed.")
+    print("All 6 checks passed.")

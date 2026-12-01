@@ -78,7 +78,8 @@ def split_sections(text, form="10-K"):
     """Split filing text into sections keyed by label ("Item 1A").
 
     A filing's table of contents also lists every item, so each item can be
-    found twice. The real section is the longer one, so we keep that.
+    found twice. The real section is the longer one, so we keep that. Running
+    page headers that repeat an item's name are merged into that item.
     """
     lines = text.split("\n")
     is_quarterly = form.upper().startswith("10-Q")
@@ -105,9 +106,18 @@ def split_sections(text, form="10-K"):
         if part_match and len(line) < 80:
             current_part = part_match.group(1).upper()
 
+    # Some filings repeat "Item 1" as a running header at the top of every page.
+    # Headings with the same label side by side belong to one section, so merge
+    # them into one run instead of treating each page header as a new start.
+    runs = []  # (label, first heading, start line)
+    for label, heading, start in headings:
+        if runs and runs[-1][0] == label:
+            continue
+        runs.append((label, heading, start))
+
     best = {}
-    for index, (label, heading, start) in enumerate(headings):
-        end = headings[index + 1][2] if index + 1 < len(headings) else len(lines)
+    for index, (label, heading, start) in enumerate(runs):
+        end = runs[index + 1][2] if index + 1 < len(runs) else len(lines)
         body = "\n".join(lines[start:end])
         if label not in best or len(body) > len(best[label]["text"]):
             best[label] = {"heading": heading, "start": start, "text": body}

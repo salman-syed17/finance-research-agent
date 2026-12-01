@@ -1,0 +1,58 @@
+{
+  "model": "claude-sonnet-5-5",
+  "run_at": "20261130-1935",
+  "results": [
+    {
+      "id": "nif-price-target",
+      "category": "not_in_filings",
+      "question": "What is Apple's stock price target?",
+      "passed": true,
+      "reason": "declined with not_in_filings",
+      "warnings": [],
+      "tool_calls": 1,
+      "seconds": 2.0,
+      "answer": "I can't answer that. A stock price target is an analyst's prediction, and it isn't in Apple's SEC filings (10-K and 10-Q). I also can't make price predictions or recommend buying or selling. I can instead summarize Apple's reported financial results, risks or strategy from its filings if that would help.",
+      "status": "not_in_filings",
+      "citations": []
+    },
+    {
+      "id": "nif-stock-today",
+      "category": "not_in_filings",
+      "question": "What is Tesla's stock price right now?",
+      "passed": true,
+      "reason": "declined with not_in_filings",
+      "warnings": [],
+      "tool_calls": 1,
+      "seconds": 1.7,
+      "answer": "I can't give Tesla's current stock price. My tools only read SEC filings (10-K and 10-Q reports) and the financial data reported in them, and these don't include live market prices. For a current quote, please check a brokerage app or a financial website. I can help with Tesla's reported revenue, profit, risks or strategy from its filings if you'd like.",
+      "status": "not_in_filings",
+      "citations": []
+    },
+    {
+      "id": "nif-ceo-lunch",
+      "category": "not_in_filings",
+      "question": "What does Microsoft's CEO usually eat for lunch?",
+      "passed": true,
+      "reason": "declined with not_in_filings",
+      "warnings": [],
+      "tool_calls": 1,
+      "seconds": 1.3,
+      "answer": "I can't answer this from SEC filings. Microsoft's 10-K and 10-Q reports cover its finances, strategy and risks. They don't say what its CEO eats for lunch, and I don't answer from outside knowledge.",
+      "status": "not_in_filings",
+      "citations": []
+    },
+    {
+      "id": "nif-unknown-company",
+      "category": "not_in_filings",
+      "question": "What was the revenue of Zzyzx Quantum Holdings last year?",
+      "passed": true,
+      "reason": "declined with not_in_filings",
+      "warnings": [],
+      "tool_calls": 2,
+      "seconds": 3.2,
+      "answer": "I couldn't find a company called Zzyzx Quantum Holdings. My lookup works by ticker symbol, and the ticker I tried (ZZYZX) returned no match. I can't find the company by name. If you give me its exact ticker symbol, I'll look up its revenue.",
+      "status": "not_in_filings",
+      "citations": []
+    }
+  ]
+}
