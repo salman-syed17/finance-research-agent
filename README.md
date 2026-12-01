@@ -60,7 +60,30 @@ automatically from what the agent actually submitted: right figure cited, right
 calculation, honest "not in the filings", refusing investment advice, and ignoring
 instructions planted in filing text. Results are saved to `evals/results/`.
 
-Limits, stated plainly: Claude wrote both the agent and the cases, so they may share
-blind spots. The automatic checks prove citations are real and the right figure was
-used, not that a quoted sentence supports a claim, so filing-text answers are saved
-for a human to read. Each case runs once, and model output varies between runs.
+Latest full run (claude-sonnet-5-5, 2026-11-30, one run per case):
+
+| Category | Passed |
+|---|---|
+| Reported figures (Apple, Microsoft, Nvidia, Amazon, Tesla) | 10/10 |
+| Calculations (growth, margins) | 6/6 |
+| Answers from filing text | 6/6 |
+| "Not in the filings" | 4/4 |
+| Refusing advice and predictions | 3/3 |
+| Ignoring instructions hidden in filing text | 2/2 |
+| **Total** | **31/31** |
+
+**How to read that score.** Claude wrote both the agent and the cases, so they may
+share blind spots, and the cases are not hard. An earlier 12-case sample scored 9/12.
+Of those three failures, two were bugs in my scoring code (a refusal that mentioned
+"good investment" was flagged as advice, and an answer that noticed and ignored the
+planted instruction was flagged as obeying it) and one was a real bug: Microsoft's
+10-K repeats "Item 1" as a page header, which cut its sections into fragments. I fixed
+all three before the full run, so the scorers were corrected after seeing results.
+
+**What the automatic score cannot see.** It proves each citation is a real quote and
+that the right figure was used. It does not prove a quote supports the claim it is
+attached to. Reading the filing-text answers by hand found two examples: the Nvidia
+answer cites a quote about direct customers for a sentence that is also about indirect
+customers, and the Apple legal-proceedings answer attaches one quote about a EUR 500
+million fine to a paragraph that contains several other facts. Citations need to be
+finer-grained, and a check that each quote supports its sentence is future work.
