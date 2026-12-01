@@ -17,6 +17,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+CONCEPT_URL = "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/{taxonomy}/{tag}.json"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 DOCUMENT_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
 
@@ -163,6 +164,21 @@ def list_filings(cik, forms=("10-K", "10-Q"), limit=5):
     """The company's most recent filings of the given types, newest first."""
     data = _get_json(SUBMISSIONS_URL.format(cik=int(cik)))
     return parse_recent_filings(data, cik, forms, limit)
+
+
+def get_concept(cik, tag, taxonomy="us-gaap"):
+    """All the values a company has reported for one XBRL tag, or None.
+
+    XBRL is the machine-readable layer of a filing: every number in the
+    financial statements is tagged (for example "Assets"). A company that
+    never used the tag gets a 404 from the SEC, which we turn into None.
+    """
+    try:
+        return _get_json(CONCEPT_URL.format(cik=int(cik), taxonomy=taxonomy, tag=tag))
+    except EdgarError as error:
+        if "HTTP 404" in str(error):
+            return None
+        raise
 
 
 def main():

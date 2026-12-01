@@ -9,7 +9,10 @@ quarterly (10-Q) reports on SEC EDGAR, split a report into its numbered sections
 search inside it, and answer questions from it in a terminal chat. Every answer
 must cite a filing section with a word-for-word quote, and code checks that the quote
 really appears in that section (it proves the quote is real, not that it supports the
-claim). Calculations from structured data and a web interface are still to come.
+claim). Exact figures (revenue, net income, total assets and similar) come from the
+SEC's structured XBRL data, and all arithmetic is done by a calculator tool in code, not
+by the model. Figures and calculations are cited and checked too. A web interface is
+still to come.
 
 **How it was built:** with Claude as a pair programmer. Claude drafts the code,
 the prompt and the tests; I set up the environment, run and debug each stage, and
@@ -34,11 +37,13 @@ copy .env.example .env         (then fill in the values)
 python edgar.py AAPL           (lists Apple's recent 10-K and 10-Q filings)
 python filings.py AAPL         (outline of Apple's latest 10-K, section by section)
 python filings.py AAPL "Item 1A"   (the start of its Risk Factors section)
+python facts.py AAPL revenue   (Apple's reported revenue by year, from structured data)
 python agent.py                (chat with the agent in the terminal)
 python test_edgar.py           (offline checks, no internet needed)
 python test_filings.py
 python test_tools.py
 python test_citations.py
+python test_figures.py
 python test_agent.py
 ```
 

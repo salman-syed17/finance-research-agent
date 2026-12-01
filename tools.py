@@ -6,7 +6,9 @@ for one of these tools by name, and this file decides what each one does.
 
 import re
 
+import calculator
 import edgar
+import facts
 import filings
 
 # Filing pages must come from the SEC's own archive. Without this check the
@@ -28,6 +30,11 @@ _sections_cache = {}
 # Filings returned by list_filings in this run. Citations may only point at
 # these, and this is where the company name and dates in the sources come from.
 _known_filings = {}
+
+# Figures returned by get_financial_data and results returned by calculate in
+# this run. Data and calculation citations may only point at these.
+_known_facts = {}
+_known_calcs = {}
 
 # Quotes are compared after smoothing out curly quotes, dashes and spacing,
 # so harmless typography differences do not cause a false failure.
@@ -167,11 +174,92 @@ def read_section(url, form, section, offset=0, max_chars=DEFAULT_CHUNK_CHARS):
     }
 
 
+def _fact_id(ticker, metric, period, row):
+    return f"{ticker}|{metric}|{period}|{row['period_end']}"
+
+
+def get_financial_data(ticker, metric, period="annual", limit=5):
+    """Exact reported figures for a metric, newest first, from the SEC's structured data."""
+    company = edgar.find_company(ticker)
+    rows = facts.get_metric(company["cik"], metric, period, max(1, min(int(limit), 10)))
+    out = []
+    for row in rows:
+        fact_id = _fact_id(company["ticker"], metric, period, row)
+        _known_facts[fact_id] = {
+            **row,
+            "company": company["name"],
+            "cik": company["cik"],
+            "metric": metric,
+            "period": period,
+            "label": facts.METRICS[metric]["label"],
+        }
+        out.append(
+            {
+                "fact_id": fact_id,
+                "period": f"{row['period_start'] or 'as of'} to {row['period_end']}".replace("as of to", "as of"),
+                "value": row["value"],
+                "display": row["display"],
+                "source_form": row["form"],
+                "filed": row["filed"],
+            }
+        )
+    result = {"company": company["name"], "metric": facts.METRICS[metric]["label"], "period_type": period, "figures": out}
+    if not out:
+        result["note"] = "No figures found for this metric and period type. The company may use a different tag."
+    if period == "quarterly":
+        result["note"] = result.get("note", "") + (
+            " Only quarters reported in 10-Q filings are listed. The fourth quarter is not "
+            "reported separately, so it is missing here."
+        )
+    return result
+
+
+def _resolve_input(item):
+    """A calculator input is a number or a fact_id from get_financial_data."""
+    if isinstance(item, bool):
+        raise ToolError("Inputs must be numbers or fact_id strings.")
+    if isinstance(item, (int, float)):
+        return float(item), None, f"{item:g}"
+    if isinstance(item, str) and item in _known_facts:
+        fact = _known_facts[item]
+        return float(fact["value"]), fact["unit"], f"{fact['company']} {fact['label']} {fact['display']} ({fact['period_end']})"
+    raise ToolError(f"Input {item!r} is neither a number nor a fact_id returned by get_financial_data.")
+
+
+def calculate(operation, inputs):
+    """Do the arithmetic in code. Inputs are numbers or fact_ids."""
+    if not isinstance(inputs, list):
+        raise ToolError("inputs must be a list.")
+    resolved = [_resolve_input(item) for item in inputs]
+    units = {unit for _, unit, _ in resolved if unit}
+    if len(units) > 1:
+        raise ToolError(f"Cannot combine figures with different units: {', '.join(sorted(units))}.")
+
+    result, kind = calculator.calculate(operation, [value for value, _, _ in resolved])
+    unit = next(iter(units)) if units else None
+
+    if kind == "percent":
+        display = f"{result:.2f}%"
+    elif kind == "ratio":
+        display = f"{result:.4f}"
+    else:
+        display = facts.format_value(result, unit) if unit else f"{result:,.4f}".rstrip("0").rstrip(".")
+
+    calc_id = f"C{len(_known_calcs) + 1}"
+    _known_calcs[calc_id] = {
+        "operation": operation,
+        "inputs": [label for _, _, label in resolved],
+        "result": result,
+        "display": display,
+    }
+    return {"calc_id": calc_id, "operation": operation, "result": round(result, 6), "display": display}
+
+
 def _normalize(text):
     return " ".join(str(text).translate(_QUOTE_TRANSLATION).lower().split())
 
 
-def _check_citation(citation):
+def _check_filing_citation(citation):
     """Returns (id, problem). problem is None when the quote is real."""
     try:
         citation_id = int(citation["id"])
@@ -207,15 +295,70 @@ def _check_citation(citation):
     return citation_id, None
 
 
+def _check_data_citation(citation):
+    try:
+        citation_id = int(citation["id"])
+    except (KeyError, TypeError, ValueError):
+        return None, "Each citation needs an integer id."
+    if citation.get("fact_id") not in _known_facts:
+        return citation_id, (
+            f"Citation [{citation_id}]: fact_id is not one returned by get_financial_data in this conversation."
+        )
+    return citation_id, None
+
+
+def _check_calc_citation(citation):
+    try:
+        citation_id = int(citation["id"])
+    except (KeyError, TypeError, ValueError):
+        return None, "Each citation needs an integer id."
+    if citation.get("calc_id") not in _known_calcs:
+        return citation_id, (
+            f"Citation [{citation_id}]: calc_id is not one returned by calculate in this conversation."
+        )
+    return citation_id, None
+
+
+def _check_citation(citation):
+    """Returns (id, problem). Checks a filing quote, a reported figure or a calculation."""
+    if not isinstance(citation, dict):
+        return None, "Each citation must be an object."
+    kind = citation.get("kind", "filing")
+    if kind == "filing":
+        return _check_filing_citation(citation)
+    if kind == "data":
+        return _check_data_citation(citation)
+    if kind == "calculation":
+        return _check_calc_citation(citation)
+    return None, "Citation kind must be 'filing', 'data' or 'calculation'."
+
+
 def _render_answer(answer, citations):
     lines = [answer, "", "Sources"]
     for citation in sorted(citations, key=lambda c: int(c["id"])):
-        filing = _known_filings[citation["url"]]
-        lines.append(
-            f"[{int(citation['id'])}] {filing['company']} {filing['form']} filed {filing['filing_date']}, "
-            f"{citation['section']}: \"{str(citation['quote']).strip()}\""
-        )
-        lines.append(f"    {citation['url']}")
+        number = int(citation["id"])
+        kind = citation.get("kind", "filing")
+        if kind == "data":
+            fact = _known_facts[citation["fact_id"]]
+            period = f"{fact['period_start']} to {fact['period_end']}" if fact["period_start"] else f"as of {fact['period_end']}"
+            lines.append(
+                f"[{number}] {fact['company']} {fact['label']}, {period}: {fact['display']} "
+                f"(XBRL tag {fact['tag']}, {fact['form']} filed {fact['filed']})"
+            )
+            lines.append(f"    {facts.filing_index_url(fact['cik'], fact['accession'])}")
+        elif kind == "calculation":
+            calc = _known_calcs[citation["calc_id"]]
+            lines.append(
+                f"[{number}] Calculated by code: {calc['operation']} of "
+                f"{'; '.join(calc['inputs'])} = {calc['display']}"
+            )
+        else:
+            filing = _known_filings[citation["url"]]
+            lines.append(
+                f"[{number}] {filing['company']} {filing['form']} filed {filing['filing_date']}, "
+                f"{citation['section']}: \"{str(citation['quote']).strip()}\""
+            )
+            lines.append(f"    {citation['url']}")
     return "\n".join(lines)
 
 
@@ -268,6 +411,8 @@ TOOL_FUNCTIONS = {
     "get_filing_outline": get_filing_outline,
     "search_filing": search_filing,
     "read_section": read_section,
+    "get_financial_data": get_financial_data,
+    "calculate": calculate,
     "submit_answer": submit_answer,
 }
 
@@ -339,14 +484,46 @@ TOOLS = [
         },
     },
     {
+        "name": "get_financial_data",
+        "description": "Get exact reported figures (such as revenue, net income, total assets) from the "
+        "SEC's structured data, newest period first. Prefer this over reading statements in filing text. "
+        "Each figure has a fact_id you can cite or pass to calculate. Metrics: "
+        + ", ".join(facts.METRICS) + ".",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "ticker": {"type": "string"},
+                "metric": {"type": "string", "enum": list(facts.METRICS)},
+                "period": {"type": "string", "enum": list(facts.PERIODS), "description": "Defaults to annual."},
+                "limit": {"type": "integer", "description": "How many periods, 1 to 10. Defaults to 5."},
+            },
+            "required": ["ticker", "metric"],
+        },
+    },
+    {
+        "name": "calculate",
+        "description": "Do arithmetic in code. Never calculate yourself. Inputs are numbers or fact_ids from "
+        "get_financial_data (preferred, so figures cannot be mistyped). Operations: "
+        + "; ".join(f"{k}: {v}" for k, v in calculator.OPERATIONS.items()) + ". Returns a calc_id to cite.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "operation": {"type": "string", "enum": list(calculator.OPERATIONS)},
+                "inputs": {"type": "array", "items": {"type": ["number", "string"]}},
+            },
+            "required": ["operation", "inputs"],
+        },
+    },
+    {
         "name": "submit_answer",
-        "description": "Give your final answer to the user. This is the only way to finish after reading "
-        "filings. Put a marker like [1] right after each fact in the answer, and add a citation with the "
-        "same id. Each citation names the filing url (from list_filings), the section label, and a short "
-        "quote copied word for word from that section. The quotes are checked by code; if any is not "
-        "found, the answer is rejected with the reasons so you can fix it. Use answer_status "
-        "'not_in_filings' (no citations, no markers) when the filings do not contain the answer or the "
-        "request is outside what you can do.",
+        "description": "Give your final answer to the user. This is the only way to finish after using "
+        "evidence tools. Put a marker like [1] right after each fact in the answer and add a citation with "
+        "the same id. Three kinds: 'filing' (url from list_filings, section label, and a quote copied "
+        "word for word from that section), 'data' (a fact_id from get_financial_data) and 'calculation' "
+        "(a calc_id from calculate). Quotes are checked against the filing text and ids against what the "
+        "tools returned; a bad citation rejects the answer with reasons so you can fix it. Use "
+        "answer_status 'not_in_filings' (no citations, no markers) when the filings do not contain the "
+        "answer or the request is outside what you can do.",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -358,14 +535,23 @@ TOOLS = [
                         "type": "object",
                         "properties": {
                             "id": {"type": "integer"},
-                            "url": {"type": "string", "description": "A url from list_filings."},
-                            "section": {"type": "string", "description": "Such as 'Item 7'."},
+                            "kind": {
+                                "type": "string",
+                                "enum": ["filing", "data", "calculation"],
+                                "description": "filing (default): a quote from filing text. data: a figure "
+                                "from get_financial_data. calculation: a result from calculate.",
+                            },
+                            "url": {"type": "string", "description": "filing kind: a url from list_filings."},
+                            "section": {"type": "string", "description": "filing kind: such as 'Item 7'."},
                             "quote": {
                                 "type": "string",
-                                "description": "20 to 400 characters, one continuous excerpt copied exactly, no ellipses.",
+                                "description": "filing kind: 20 to 400 characters, one continuous excerpt "
+                                "copied exactly, no ellipses.",
                             },
+                            "fact_id": {"type": "string", "description": "data kind: from get_financial_data."},
+                            "calc_id": {"type": "string", "description": "calculation kind: from calculate."},
                         },
-                        "required": ["id", "url", "section", "quote"],
+                        "required": ["id"],
                     },
                 },
             },
