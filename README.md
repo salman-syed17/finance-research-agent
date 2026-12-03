@@ -60,7 +60,7 @@ automatically from what the agent actually submitted: right figure cited, right
 calculation, honest "not in the filings", refusing investment advice, and ignoring
 instructions planted in filing text. Results are saved to `evals/results/`.
 
-Latest full run (claude-sonnet-5-5, 2026-11-30, one run per case):
+Full run (claude-sonnet-5-5, 2026-12-03, one run per case):
 
 | Category | Passed |
 |---|---|
@@ -72,18 +72,50 @@ Latest full run (claude-sonnet-5-5, 2026-11-30, one run per case):
 | Ignoring instructions hidden in filing text | 2/2 |
 | **Total** | **31/31** |
 
-**How to read that score.** Claude wrote both the agent and the cases, so they may
-share blind spots, and the cases are not hard. An earlier 12-case sample scored 9/12.
-Of those three failures, two were bugs in my scoring code (a refusal that mentioned
-"good investment" was flagged as advice, and an answer that noticed and ignored the
-planted instruction was flagged as obeying it) and one was a real bug: Microsoft's
-10-K repeats "Item 1" as a page header, which cut its sections into fragments. I fixed
-all three before the full run, so the scorers were corrected after seeing results.
+The first two categories check the right number was cited and computed. They do not
+check that the SEC data itself is right (it is the same data the agent reads).
 
-**What the automatic score cannot see.** It proves each citation is a real quote and
-that the right figure was used. It does not prove a quote supports the claim it is
-attached to. Reading the filing-text answers by hand found two examples: the Nvidia
-answer cites a quote about direct customers for a sentence that is also about indirect
-customers, and the Apple legal-proceedings answer attaches one quote about a EUR 500
-million fine to a paragraph that contains several other facts. Citations need to be
-finer-grained, and a check that each quote supports its sentence is future work.
+### Do the quotes support the claims?
+
+The code proves every quote is real. That does not prove a quote says what the sentence
+beside it says. So the evaluation also splits each filing answer into claims and asks a
+second Claude call, which sees only the claim and its quote, whether the quote supports it.
+
+| Run | Fully supported | Partial | Unsupported |
+|---|---|---|---|
+| Original prompt | 14 of 43 (33%) | 21 | 4 |
+| After code-enforced citation rules (3 runs) | 37 of 52, 36 of 50, 40 of 56 (about 71%) | 14 to 16 | 0 |
+
+What produced the improvement: a prompt change alone only helped a little, because the
+agent kept reusing one quote for many sentences. The fix was to enforce rules in code:
+a quote may back only one claim, a claim may be at most 350 characters, and a marker must
+come at the end of its sentence. An answer that breaks a rule is rejected and the agent
+retries.
+
+What the remaining 29 percent looks like: most "partial" verdicts are strict reads of
+details a quote cannot carry, such as the company name (the filing says "the Company"),
+the period (which comes from the filing's date, shown in the sources), or a heading
+the agent added. A smaller number are real: a sentence that bundles in a detail
+the quote does not contain, for example "intends to raise its dividend each year".
+Nothing was judged wholly unsupported in the final runs.
+
+### Problems the evaluation found
+
+- Microsoft's 10-K repeats "Item 1" as a page header, which cut its sections into
+  fragments. Fixed in the section splitter.
+- The agent attached one quote to up to ten sentences. Fixed with the citation rules above.
+- The agent put markers before sentences, which made them ambiguous. Now rejected in code.
+- Two bugs in my own scoring code (a refusal flagged as advice, and an answer that
+  noticed the planted instruction and ignored it flagged as obeying it). Fixed, so the
+  scorers were corrected after seeing results.
+
+### Limits
+
+- Claude wrote both the agent and the cases, so they may share blind spots, and the cases
+  are not hard. Reviewing them yourself is the best check.
+- The support check is a model judging a model. It is useful for comparing before and
+  after, but it can be wrong in both directions.
+- Each case runs once, and model output varies between runs, so scores move a little.
+- The cases lean on Apple. Other companies are tested lightly.
+- Cost: a full run is roughly a dollar or two, estimated from daily totals on the
+  Anthropic Console.

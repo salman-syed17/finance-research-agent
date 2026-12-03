@@ -78,6 +78,47 @@ def test_status_rules():
     assert "error" in submit("x", status="maybe")
 
 
+def test_one_quote_cannot_back_two_claims():
+    setup()
+    result = submit("Rivals are strong [1]. New entrants are arriving [1].", citations=[cite()])
+    assert not result["accepted"]
+    assert "used 2 times" in result["problems"][0]
+    # a group of different quotes for one claim is fine
+    tools._sections_cache[(URL, "10-K")]["Item 1A"]["text"] += "\nWe may not be able to hire enough people."
+    ok = submit("Rivals are strong and hiring is hard [1][2].",
+                citations=[cite(1), cite(2, quote="We may not be able to hire enough people.")])
+    assert ok["accepted"], ok
+
+
+def test_a_claim_cannot_be_very_long():
+    setup()
+    long_claim = "Rivals are strong. " + "More detail here. " * 30
+    result = submit(long_claim + "[1]", citations=[cite()])
+    assert not result["accepted"]
+    assert "characters long" in result["problems"][0]
+    # the same text split into short sentences, each with its own quote, would be allowed
+    assert submit("Rivals are strong [1].", citations=[cite()])["accepted"]
+
+
+def test_markers_after_the_full_stop_are_read_correctly():
+    segments = tools.claim_segments("It lists risks. [1] Another point. [2]\n- A bullet. [3][4]")
+    assert segments == [([1], "It lists risks"), ([2], "Another point"), ([3, 4], "A bullet")]
+
+
+def test_markers_must_come_after_their_sentence():
+    setup()
+    # prefix style: marker after a colon, or opening a line
+    for bad in ["Competition: [1] Rivals are strong.", "[1] Rivals are strong.", "- [1] Rivals are strong.",
+                "Heading\n1. [1] Rivals are strong."]:
+        result = submit(bad, citations=[cite()])
+        assert not result["accepted"], bad
+        assert "END of the sentence" in result["problems"][0]
+    # postfix style is fine, including a heading on the same line as the sentence
+    assert submit("Competition: Rivals are strong [1].", citations=[cite()])["accepted"]
+    assert submit("Rivals are strong. [1]", citations=[cite()])["accepted"]
+    assert submit("- Rivals are strong [1].", citations=[cite()])["accepted"]
+
+
 if __name__ == "__main__":
     test_accepts_exact_quote_despite_typography()
     test_rejects_quote_not_in_section()
@@ -85,4 +126,8 @@ if __name__ == "__main__":
     test_rejects_unknown_url()
     test_marker_and_citation_ids_must_match()
     test_status_rules()
-    print("All 6 checks passed.")
+    test_one_quote_cannot_back_two_claims()
+    test_a_claim_cannot_be_very_long()
+    test_markers_after_the_full_stop_are_read_correctly()
+    test_markers_must_come_after_their_sentence()
+    print("All 10 checks passed.")

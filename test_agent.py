@@ -128,6 +128,33 @@ def test_unchecked_text_is_labelled_after_reminders_run_out():
     assert answer.endswith("plain answer")
 
 
+def test_a_cut_off_tool_call_gets_an_error_result_not_a_reminder():
+    client = FakeClient(
+        [
+            ([Block(type="tool_use", id="a", name="read_section", input={})], "tool_use"),
+            ([Block(type="tool_use", id="b", name="submit_answer", input={})], "max_tokens"),
+            _use("submit_answer", {"answer": "short"}, "c"),
+        ]
+    )
+
+    def execute(name, tool_input):
+        return {"accepted": True, "rendered": "short"} if name == "submit_answer" else {}
+
+    messages = [{"role": "user", "content": "q"}]
+    answer = agent.run_agent(messages, execute=execute, client=client, verbose=False)
+    assert answer == "short"
+    cut_off_result = messages[4]["content"][0]
+    assert cut_off_result["tool_use_id"] == "b" and cut_off_result["is_error"]
+    # every tool_use in the conversation is answered by a tool_result in the very next message
+    for number, message in enumerate(messages[:-1]):
+        content = message["content"]
+        if message["role"] == "assistant" and isinstance(content, list):
+            ids = [b.id for b in content if getattr(b, "type", "") == "tool_use"]
+            if ids:
+                reply = [r["tool_use_id"] for r in messages[number + 1]["content"]]
+                assert ids == reply
+
+
 def test_three_rejections_return_a_warning():
     bad = {"accepted": False, "problems": ["Citation [1]: quote not found."]}
     client = FakeClient([_use("submit_answer", {"answer": "Claim [1]."}, f"s{i}") for i in range(5)])
@@ -146,5 +173,6 @@ if __name__ == "__main__":
     test_accepted_submission_ends_the_loop()
     test_plain_text_after_reading_triggers_a_reminder()
     test_unchecked_text_is_labelled_after_reminders_run_out()
+    test_a_cut_off_tool_call_gets_an_error_result_not_a_reminder()
     test_three_rejections_return_a_warning()
-    print("All 6 checks passed.")
+    print("All 7 checks passed.")

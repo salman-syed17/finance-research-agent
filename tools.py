@@ -24,6 +24,7 @@ SNIPPET_RADIUS = 150
 ANSWER_STATUSES = ("supported", "not_in_filings")
 MIN_QUOTE_CHARS = 20
 MAX_QUOTE_CHARS = 400
+MAX_CLAIM_CHARS = 350  # the most text one marker may vouch for
 
 _sections_cache = {}
 
@@ -362,6 +363,69 @@ def _render_answer(answer, citations):
     return "\n".join(lines)
 
 
+_MARKER_GROUP = re.compile(r"((?:\s*\[\d+\])+)[.!?]?")
+
+
+# A marker straight after a colon, or opening a line or bullet, sits before its sentence.
+_MARKER_BEFORE_TEXT = re.compile(r"[:;]\s*\[\d+\]|(?m:^\s*(?:[-*\u2022]|\d+[.)])?\s*\[\d+\])")
+
+
+def claim_segments(answer):
+    """Split an answer into (ids, text) pairs: the text each marker group vouches for.
+
+    A claim is all the text from the start of its line, or from the previous
+    marker, up to its marker. Markers often sit after the full stop
+    ("... Vietnam. [2]"), so they are moved inside the sentence first.
+    """
+    text = re.sub(r"([.!?:;])\s*((?:\[\d+\])+)", r" \2\1", answer)
+    segments = []
+    for line in text.split("\n"):
+        last_end = 0
+        for match in _MARKER_GROUP.finditer(line):
+            segment = line[last_end:match.start()].strip(" -*\t")
+            last_end = match.end()
+            ids = [int(m) for m in re.findall(r"\[(\d+)\]", match.group(1))]
+            segments.append((list(dict.fromkeys(ids)), segment))
+    return segments
+
+
+def _check_claim_structure(answer, citations):
+    """One quote backs one claim, and a claim is short. Returns a list of problems."""
+    filing_ids = set()
+    for citation in citations:
+        if isinstance(citation, dict) and citation.get("kind", "filing") == "filing":
+            try:
+                filing_ids.add(int(citation["id"]))
+            except (KeyError, TypeError, ValueError):
+                pass
+
+    problems = []
+    if _MARKER_BEFORE_TEXT.search(answer):
+        problems.append(
+            "Put each marker at the END of the sentence it supports, like 'Revenue grew 5% [1].' "
+            "Do not put a marker after a heading or colon, at the start of a line, or before the "
+            "sentence it supports: readers would not know which sentence it belongs to."
+        )
+    uses = {}
+    for ids, text in claim_segments(answer):
+        cited = [i for i in ids if i in filing_ids]
+        for i in cited:
+            uses[i] = uses.get(i, 0) + 1
+        if cited and len(text) > MAX_CLAIM_CHARS:
+            problems.append(
+                f"The text before {''.join(f'[{i}]' for i in cited)} is {len(text)} characters long. "
+                f"A marker can vouch for at most {MAX_CLAIM_CHARS}. Split it into short sentences, "
+                "each with its own marker and a quote that contains that sentence's facts."
+            )
+    for i, count in sorted(uses.items()):
+        if count > 1:
+            problems.append(
+                f"Citation [{i}] is used {count} times. A quote can back only one claim: give each "
+                "other claim its own quote, or remove the claims you cannot quote."
+            )
+    return problems
+
+
 def submit_answer(answer, answer_status, citations=None):
     """The only way to finish. Every quote is checked against the real filing."""
     answer = str(answer).strip()
@@ -399,6 +463,7 @@ def submit_answer(answer, answer_status, citations=None):
         problems.append(f"The answer uses [{missing}] but there is no citation with that id.")
     for unused in sorted(set(ids) - set(markers)):
         problems.append(f"Citation [{unused}] is never used in the answer. Add its marker or remove it.")
+    problems.extend(_check_claim_structure(answer, citations))
 
     if problems:
         return {"accepted": False, "problems": problems}

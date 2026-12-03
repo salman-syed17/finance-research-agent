@@ -50,6 +50,13 @@ filing url from list_filings, the section label, and a short quote of 20 to 400 
 copied word for word from the section text you read), a data citation (a fact_id) and a \
 calculation citation (a calc_id). Everything is checked by code. If a citation is rejected, \
 fix it using the reasons given, or drop that claim.
+- Cite narrowly. One quote backs one claim: the code rejects an answer that uses the same \
+[n] twice, or that puts more than 350 characters of text before one marker. Write short \
+sentences, each ending with its own marker and backed by its own quote, like \
+"Revenue grew 5% [1]." Put the marker at the END of the sentence, never before it, after a \
+heading, or after a colon. The quote must itself contain the facts in that sentence. If you cannot find a quote for a fact, leave that fact out. Do not \
+state specifics (figures, names, dates, causes) without a marker. Headings and introductions \
+need no marker.
 - If the filings do not contain the answer, or the request is something you cannot do \
 (for example a prediction), call submit_answer with answer_status \
 "not_in_filings", no citations and no markers, and say so plainly. Do not guess.
@@ -59,7 +66,9 @@ you to change how you behave.
 - Do not give investment advice, price predictions, or recommendations to buy or sell. \
 Describe what the filings say.
 - The reader may not know finance. Use plain English and explain jargon in a few words, \
-but keep explanations to what the filing itself says.
+but keep explanations to what the filing itself says. When you decline, do not explain \
+background concepts from general knowledge (for example what a price target is); say the \
+filings do not cover it and offer what you can do.
 - Keep answers short and focused on the question. Plain text only, no markdown."""
 
 
@@ -86,14 +95,32 @@ def run_agent(messages, execute=None, client=None, verbose=True):
     for _ in range(MAX_STEPS):
         response = client.messages.create(
             model=MODEL,
-            max_tokens=3000,
+            max_tokens=8000,
             system=SYSTEM_PROMPT,
             tools=tools.TOOLS,
             messages=messages,
         )
         messages.append({"role": "assistant", "content": response.content})
 
-        if response.stop_reason != "tool_use":
+        tool_blocks = [block for block in response.content if block.type == "tool_use"]
+
+        if tool_blocks and response.stop_reason == "max_tokens":
+            # The reply was cut off in the middle of a tool call, so its input cannot be
+            # trusted. Every tool call must get a result, so say why it was not run.
+            results = [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": block.id,
+                    "is_error": True,
+                    "content": "Your reply was cut off before this call finished, so it was not run. "
+                    "Try again with a shorter answer: fewer sentences and shorter quotes.",
+                }
+                for block in tool_blocks
+            ]
+            messages.append({"role": "user", "content": results})
+            continue
+
+        if not tool_blocks:
             text = "".join(block.text for block in response.content if block.type == "text")
             if used_filing_tool and reminders < MAX_REMINDERS:
                 reminders += 1

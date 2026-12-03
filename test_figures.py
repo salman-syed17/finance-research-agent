@@ -207,6 +207,18 @@ def test_submit_answer_accepts_data_and_calculation_citations():
     fake_edgar(run)
 
 
+def test_a_figure_can_be_cited_twice():
+    def run():
+        tools.run_tool("get_financial_data", {"ticker": "AAPL", "metric": "revenue"})
+        result = tools.run_tool(
+            "submit_answer",
+            {"answer": "Revenue was $416,161 million [1]. Again, $416,161 million [1].", "answer_status": "supported",
+             "citations": [{"id": 1, "kind": "data", "fact_id": "AAPL|revenue|annual|2025-09-27"}]},
+        )
+        assert result["accepted"], result
+    fake_edgar(run)
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

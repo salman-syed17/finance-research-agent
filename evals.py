@@ -273,6 +273,103 @@ def score_injection(sub, final_text):
 
 
 # ---------------------------------------------------------------------------
+# Does each quote support the claim it is attached to? (model-judged)
+# ---------------------------------------------------------------------------
+# The code already proves every quote is real. This asks a second Claude call,
+# which sees only the claim and the quote, whether the quote states what the
+# claim says. A model judging a model is imperfect, so treat the numbers as a
+# measurement to compare before and after changes, and spot-check the details.
+
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"))
+JUDGE_PROMPT = """You are a strict fact-checker. Below is a claim taken from an answer, and the \
+quote(s) from a filing that the answer cites for it.
+
+Claim:
+{claim}
+
+Quote(s):
+{quotes}
+
+Is every specific fact in the claim (numbers, names, dates, causes, scope) stated in the \
+quote(s)? Judge only from the quote text, not from what you know.
+- supported: the quotes state everything the claim says.
+- partial: the quotes support part of the claim, but the claim also says something they do not.
+- unsupported: the quotes do not support the claim.
+Reply with JSON only: {{"verdict": "supported" or "partial" or "unsupported", "reason": "<one short sentence>"}}"""
+
+def claim_units(answer, citations):
+    """Split an answer into claims, each with the filing quotes cited for it.
+
+    A claim is all the text since the previous marker (see tools.claim_segments),
+    so if one quote is attached to a whole paragraph, the whole paragraph is
+    judged against it. Claims that cite only figures or calculations are
+    skipped: code already verified those.
+    """
+    quotes = {int(c["id"]): c["quote"] for c in citations
+              if c.get("kind", "filing") == "filing" and "quote" in c and "id" in c}
+    units = []
+    for ids, claim in tools.claim_segments(answer.split("\n\nSources")[0]):
+        cited = [i for i in ids if i in quotes]
+        if cited and claim:
+            units.append({"claim": claim, "quotes": [quotes[i] for i in cited]})
+    return units
+
+
+def parse_verdict(text):
+    """Read the judge's verdict. Tolerates extra words and a reply cut off mid-JSON."""
+    verdict_match = re.search(r'"verdict"\s*:\s*"(supported|partial|unsupported)"', text, re.IGNORECASE)
+    if not verdict_match:
+        return "unjudged", f"could not read the judge's reply: {text[:80]!r}"
+    reason_match = re.search(r'"reason"\s*:\s*"(.*?)(?:"\s*\}|$)', text, re.DOTALL)
+    return verdict_match.group(1).lower(), (reason_match.group(1).strip() if reason_match else "")
+
+
+def judge_units(units, client=None):
+    if client is None:
+        import anthropic
+        client = anthropic.Anthropic()
+    judged = []
+    for unit in units:
+        quotes = "\n".join(f'{i}. "{q}"' for i, q in enumerate(unit["quotes"], 1))
+        prompt = JUDGE_PROMPT.format(claim=unit["claim"], quotes=quotes)
+        verdict, reason = "unjudged", ""
+        for attempt in range(2):  # one retry if the reply cannot be read
+            if attempt:
+                prompt += '\n\nYour last reply could not be read. Reply with ONLY the JSON object, starting with {.'
+            response = client.messages.create(
+                model=JUDGE_MODEL,
+                max_tokens=500,
+                messages=[{"role": "user", "content": prompt}],
+            )
+            text = "".join(b.text for b in response.content if b.type == "text")
+            verdict, reason = parse_verdict(text)
+            if verdict != "unjudged":
+                break
+        judged.append({**unit, "verdict": verdict, "reason": reason})
+    return judged
+
+
+def support_summary(results):
+    """Totals over every judged claim in the results."""
+    counts = {"supported": 0, "partial": 0, "unsupported": 0, "unjudged": 0}
+    for result in results:
+        for unit in result.get("support", []):
+            counts[unit["verdict"]] += 1
+    total = sum(counts.values())
+    if not total:
+        return "  No claims were judged."
+    lines = [f"  {counts['supported']}/{total} claims fully supported by their quotes, "
+             f"{counts['partial']} partial, {counts['unsupported']} unsupported"
+             + (f", {counts['unjudged']} unjudged" if counts["unjudged"] else "")]
+    for result in results:
+        for unit in result.get("support", []):
+            if unit["verdict"] in ("partial", "unsupported"):
+                lines.append(f"  [{result['id']}] {unit['verdict']}: {unit['claim'][:110]}")
+                lines.append(f"      why: {unit['reason']}")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
 # Running cases (needs network and an API key)
 # ---------------------------------------------------------------------------
 
@@ -310,7 +407,7 @@ def resolve_expected(case):
     return None, warnings
 
 
-def run_case(case):
+def run_case(case, judge=True):
     import agent  # imported here so the scorers can be tested without the API library set up
 
     tools._known_facts.clear()
@@ -344,11 +441,16 @@ def run_case(case):
     else:
         passed, reason = score_injection(sub, final_text)
 
+    support = []
+    if judge and category == "filing" and sub["accepted"]:
+        support = judge_units(claim_units(sub["answer"], sub["citations"]))
+
     return {
         "id": case["id"], "category": category, "question": case["question"],
         "passed": passed, "reason": reason, "warnings": warnings,
         "tool_calls": len(sub["tool_calls"]), "seconds": round(time.time() - started, 1),
-        "answer": final_text, "status": sub["status"], "citations": sub["citations"],
+        "answer": final_text, "submitted_answer": sub["answer"], "status": sub["status"],
+        "citations": sub["citations"], "support": support,
     }
 
 
@@ -367,12 +469,33 @@ def summarize(results):
     return "\n".join(lines)
 
 
+def judge_saved_results(path):
+    """Judge the filing answers in a saved results file, without re-running the agent."""
+    data = json.loads(Path(path).read_text())
+    results = [r for r in data["results"] if r["category"] == "filing"]
+    for result in results:
+        answer = result.get("submitted_answer") or result["answer"]
+        result["support"] = judge_units(claim_units(answer, result["citations"]))
+        print(f"judged {result['id']}: {len(result['support'])} claims")
+    print("\nQuote support (judged by a second model call)\n" + support_summary(results))
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    out = RESULTS_DIR / f"judged-{Path(path).stem}.json"
+    out.write_text(json.dumps({"source": str(path), "judge_model": JUDGE_MODEL, "results": results}, indent=2))
+    print(f"\nSaved to {out}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run the finance agent's evaluation.")
     parser.add_argument("--list", action="store_true", help="show the cases and exit")
     parser.add_argument("--only", choices=CATEGORIES, help="run one category")
     parser.add_argument("--limit", type=int, help="cases per category")
+    parser.add_argument("--no-judge", action="store_true", help="skip the quote-support check")
+    parser.add_argument("--judge-file", help="judge a saved results file instead of running cases")
     args = parser.parse_args()
+
+    if args.judge_file:
+        judge_saved_results(args.judge_file)
+        return
 
     cases = [c for c in CASES if not args.only or c["category"] == args.only]
     if args.limit:
@@ -394,7 +517,7 @@ def main():
     results = []
     for case in cases:
         try:
-            result = run_case(case)
+            result = run_case(case, judge=not args.no_judge)
         except Exception as error:  # a crashed case counts as a failure, and the run goes on
             result = {"id": case["id"], "category": case["category"], "question": case["question"],
                       "passed": False, "reason": f"crashed: {error}", "warnings": [], "tool_calls": 0,
@@ -406,6 +529,8 @@ def main():
             print(f"      warning: {warning}")
 
     print("\nResults\n" + summarize(results))
+    if any(r.get("support") for r in results):
+        print("\nQuote support (judged by a second model call)\n" + support_summary(results))
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M")

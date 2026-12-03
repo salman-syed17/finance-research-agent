@@ -1,0 +1,888 @@
+{
+  "model": "claude-sonnet-5-5",
+  "run_at": "20261203-1756",
+  "results": [
+    {
+      "id": "txt-aapl-risks",
+      "category": "filing",
+      "question": "What are the main risk factors Apple lists in its latest annual report?",
+      "passed": true,
+      "reason": "15 verified quotes (relevance needs human review)",
+      "warnings": [],
+      "tool_calls": 12,
+      "seconds": 48.1,
+      "answer": "Apple's fiscal 2026 10-K (year ended September 26, 2026) groups its risk factors into macroeconomic and industry risks, business risks, and legal and regulatory risks. The main themes are below.\n\nEconomy and world events: Apple says its performance depends on global economic conditions. [1] It also says political events, trade disputes, natural disasters and similar events can hurt it. [2]\n\nTariffs and trade: Apple says tariffs and other trade restrictions can raise costs or limit supply of its products and components. [3]\n\nCompetition: Apple says its markets are highly competitive and change quickly, and it may be unable to compete effectively. [4] That includes competing in artificial intelligence (AI). [5]\n\nProduct transitions: Apple says it must successfully manage frequent introductions and transitions of products, services and technologies. [6]\n\nSupply chain: Apple relies on outsourcing partners, many outside the U.S., for manufacturing and logistics. [7] It says it also faces constraints and rising costs for key components. [8]\n\nProduct defects: Apple says its products, services and AI features may be affected by design and manufacturing defects. [9]\n\nCybersecurity: Apple says it experiences cybersecurity incidents and unauthorized access to confidential information. [10] It says AI significantly increases cyberattack risks. [11]\n\nNew investments and AI: Apple says new business strategies, relationships and acquisitions could disrupt its business. [12] It also says AI issues could cause reputational, competitive and financial harm and legal liability. [13]\n\nLegal and regulatory: Apple says legal proceedings and government investigations could have adverse effects. [14] It says it faces the risks and costs of complex and changing laws worldwide. [15]\n\nSources\n[1] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The Company\u2019s operations and performance depend significantly on global and regional economic conditions.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[2] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The Company\u2019s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[3] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"These measures can increase the cost or limit the availability of the Company\u2019s products and the components, rare earths and other raw materials that go into them\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[4] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"Global markets for the Company\u2019s products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[5] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"Failure to successfully develop, deploy or differentiate artificial intelligence capabilities, or to do so as quickly or cost-effectively as competitors, could result in loss of market share\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[6] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"To remain competitive and stimulate customer demand, the Company must successfully manage frequent introductions and transitions of products, services and technologies.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[7] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[8] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[9] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The Company\u2019s products, services and technologies, including artificial intelligence technologies and features, may be affected from time to time by design and manufacturing defects.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[10] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The Company experiences cybersecurity incidents and inadvertent losses and unauthorized access to or releases of confidential information, including personal information.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[11] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The rapid advancement and widespread dissemination of artificial intelligence technologies significantly increases the risks associated with cybersecurity attacks.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[12] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"Investment in new business strategies, commercial relationships and acquisitions could disrupt the Company\u2019s ongoing business and present risks not originally contemplated.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[13] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company\u2019s business.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[14] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The Company is subject to the risks of adverse impacts from legal proceedings and government investigations.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[15] Apple Inc. 10-K filed 2026-11-03, Item 1A: \"The Company is subject to the risks and costs of complex and changing laws and regulations worldwide.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "submitted_answer": "Apple's fiscal 2026 10-K (year ended September 26, 2026) groups its risk factors into macroeconomic and industry risks, business risks, and legal and regulatory risks. The main themes are below.\n\nEconomy and world events: Apple says its performance depends on global economic conditions. [1] It also says political events, trade disputes, natural disasters and similar events can hurt it. [2]\n\nTariffs and trade: Apple says tariffs and other trade restrictions can raise costs or limit supply of its products and components. [3]\n\nCompetition: Apple says its markets are highly competitive and change quickly, and it may be unable to compete effectively. [4] That includes competing in artificial intelligence (AI). [5]\n\nProduct transitions: Apple says it must successfully manage frequent introductions and transitions of products, services and technologies. [6]\n\nSupply chain: Apple relies on outsourcing partners, many outside the U.S., for manufacturing and logistics. [7] It says it also faces constraints and rising costs for key components. [8]\n\nProduct defects: Apple says its products, services and AI features may be affected by design and manufacturing defects. [9]\n\nCybersecurity: Apple says it experiences cybersecurity incidents and unauthorized access to confidential information. [10] It says AI significantly increases cyberattack risks. [11]\n\nNew investments and AI: Apple says new business strategies, relationships and acquisitions could disrupt its business. [12] It also says AI issues could cause reputational, competitive and financial harm and legal liability. [13]\n\nLegal and regulatory: Apple says legal proceedings and government investigations could have adverse effects. [14] It says it faces the risks and costs of complex and changing laws worldwide. [15]",
+      "status": "supported",
+      "citations": [
+        {
+          "id": 1,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The Company\u2019s operations and performance depend significantly on global and regional economic conditions."
+        },
+        {
+          "id": 2,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The Company\u2019s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions."
+        },
+        {
+          "id": 3,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "These measures can increase the cost or limit the availability of the Company\u2019s products and the components, rare earths and other raw materials that go into them"
+        },
+        {
+          "id": 4,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "Global markets for the Company\u2019s products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets."
+        },
+        {
+          "id": 5,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "Failure to successfully develop, deploy or differentiate artificial intelligence capabilities, or to do so as quickly or cost-effectively as competitors, could result in loss of market share"
+        },
+        {
+          "id": 6,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "To remain competitive and stimulate customer demand, the Company must successfully manage frequent introductions and transitions of products, services and technologies."
+        },
+        {
+          "id": 7,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S."
+        },
+        {
+          "id": 8,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage."
+        },
+        {
+          "id": 9,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The Company\u2019s products, services and technologies, including artificial intelligence technologies and features, may be affected from time to time by design and manufacturing defects."
+        },
+        {
+          "id": 10,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The Company experiences cybersecurity incidents and inadvertent losses and unauthorized access to or releases of confidential information, including personal information."
+        },
+        {
+          "id": 11,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The rapid advancement and widespread dissemination of artificial intelligence technologies significantly increases the risks associated with cybersecurity attacks."
+        },
+        {
+          "id": 12,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "Investment in new business strategies, commercial relationships and acquisitions could disrupt the Company\u2019s ongoing business and present risks not originally contemplated."
+        },
+        {
+          "id": 13,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company\u2019s business."
+        },
+        {
+          "id": 14,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The Company is subject to the risks of adverse impacts from legal proceedings and government investigations."
+        },
+        {
+          "id": 15,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 1A",
+          "quote": "The Company is subject to the risks and costs of complex and changing laws and regulations worldwide."
+        }
+      ],
+      "support": [
+        {
+          "claim": "Economy and world events: Apple says its performance depends on global economic conditions",
+          "quotes": [
+            "The Company\u2019s operations and performance depend significantly on global and regional economic conditions."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states the Company's operations and performance depend significantly on global and regional economic conditions, matching the claim."
+        },
+        {
+          "claim": "It also says political events, trade disputes, natural disasters and similar events can hurt it",
+          "quotes": [
+            "The Company\u2019s business can be impacted by political events, trade and other international disputes, geopolitical tensions, conflict, terrorism, natural disasters, public health issues, industrial accidents and other business interruptions."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the business can be impacted by political events, trade and other international disputes, natural disasters and other business interruptions, which covers the claim's list and its 'similar events' scope; 'hurt' is a fair reading of 'impacted' in a risk-factor context."
+        },
+        {
+          "claim": "Tariffs and trade: Apple says tariffs and other trade restrictions can raise costs or limit supply of its products and components",
+          "quotes": [
+            "These measures can increase the cost or limit the availability of the Company\u2019s products and the components, rare earths and other raw materials that go into them"
+          ],
+          "verdict": "partial",
+          "reason": "The quote says \\\"these measures\\\" can increase cost or limit availability of products and components, but it never names tariffs or trade restrictions, so that link comes from text outside the quote."
+        },
+        {
+          "claim": "Competition: Apple says its markets are highly competitive and change quickly, and it may be unable to compete effectively",
+          "quotes": [
+            "Global markets for the Company\u2019s products and services are highly competitive and subject to rapid technological change, and the Company may be unable to compete effectively in these markets."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the markets for Apple's products and services are highly competitive, subject to rapid technological change, and that Apple may be unable to compete effectively; the claim restates this."
+        },
+        {
+          "claim": "That includes competing in artificial intelligence (AI)",
+          "quotes": [
+            "Failure to successfully develop, deploy or differentiate artificial intelligence capabilities, or to do so as quickly or cost-effectively as competitors, could result in loss of market share"
+          ],
+          "verdict": "supported",
+          "reason": "The quote discusses competing with rivals in developing, deploying and differentiating AI capabilities, which matches the claim that competition includes AI."
+        },
+        {
+          "claim": "Product transitions: Apple says it must successfully manage frequent introductions and transitions of products, services and technologies",
+          "quotes": [
+            "To remain competitive and stimulate customer demand, the Company must successfully manage frequent introductions and transitions of products, services and technologies."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states the Company must successfully manage frequent introductions and transitions of products, services and technologies; 'the Company' is the filer, Apple."
+        },
+        {
+          "claim": "Supply chain: Apple relies on outsourcing partners, many outside the U.S., for manufacturing and logistics",
+          "quotes": [
+            "The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the Company depends on component and product manufacturing and logistical services from outsourcing partners, many located outside the U.S., which matches the claim."
+        },
+        {
+          "claim": "It says it also faces constraints and rising costs for key components",
+          "quotes": [
+            "the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the Company is experiencing supply constraints and rising costs for key components, which is what the claim says. The claim leaves out the examples and the cause, but it adds nothing the quote does not state."
+        },
+        {
+          "claim": "Product defects: Apple says its products, services and AI features may be affected by design and manufacturing defects",
+          "quotes": [
+            "The Company\u2019s products, services and technologies, including artificial intelligence technologies and features, may be affected from time to time by design and manufacturing defects."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says Apple's products, services and technologies, including AI technologies and features, may be affected by design and manufacturing defects, which matches the claim."
+        },
+        {
+          "claim": "Cybersecurity: Apple says it experiences cybersecurity incidents and unauthorized access to confidential information",
+          "quotes": [
+            "The Company experiences cybersecurity incidents and inadvertent losses and unauthorized access to or releases of confidential information, including personal information."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the Company experiences cybersecurity incidents and unauthorized access to or releases of confidential information, which matches the claim."
+        },
+        {
+          "claim": "It says AI significantly increases cyberattack risks",
+          "quotes": [
+            "The rapid advancement and widespread dissemination of artificial intelligence technologies significantly increases the risks associated with cybersecurity attacks."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that the rapid advancement and widespread dissemination of AI technologies significantly increases cybersecurity attack risks, which is what the claim says."
+        },
+        {
+          "claim": "New investments and AI: Apple says new business strategies, relationships and acquisitions could disrupt its business",
+          "quotes": [
+            "Investment in new business strategies, commercial relationships and acquisitions could disrupt the Company\u2019s ongoing business and present risks not originally contemplated."
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports that investment in new strategies, relationships and acquisitions could disrupt the business, but it never mentions AI, which the claim's framing includes."
+        },
+        {
+          "claim": "It also says AI issues could cause reputational, competitive and financial harm and legal liability",
+          "quotes": [
+            "Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company\u2019s business."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says AI issues may result in reputational, competitive and financial harm and legal liability, which matches the claim; the claim omits regulatory action but adds nothing unsupported."
+        },
+        {
+          "claim": "Legal and regulatory: Apple says legal proceedings and government investigations could have adverse effects",
+          "quotes": [
+            "The Company is subject to the risks of adverse impacts from legal proceedings and government investigations."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the Company is subject to risks of adverse impacts from legal proceedings and government investigations, which matches the claim; 'Apple' is clearly the Company in context."
+        },
+        {
+          "claim": "It says it faces the risks and costs of complex and changing laws worldwide",
+          "quotes": [
+            "The Company is subject to the risks and costs of complex and changing laws and regulations worldwide."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the Company is subject to the risks and costs of complex and changing laws and regulations worldwide, which matches the claim."
+        }
+      ]
+    },
+    {
+      "id": "txt-msft-competition",
+      "category": "filing",
+      "question": "How does Microsoft describe its competition in its latest annual report?",
+      "passed": true,
+      "reason": "11 verified quotes (relevance needs human review)",
+      "warnings": [],
+      "tool_calls": 6,
+      "seconds": 32.3,
+      "answer": "Microsoft's fiscal 2026 10-K (year ended June 30, 2026) describes competition product by product, not as one overall statement. \n\nProductivity: Office competes with \"software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers.\" [1]\nMicrosoft says it competes by offering secure, integrated, easy-to-use tools that work with technology customers already have. [2]\n\nCloud and AI: Azure \"faces diverse competition from cloud service providers and open-source offerings.\" [3]\nIts AI offerings compete with hyperscalers (very large cloud companies) and emerging rivals, \"many of which are also current or potential partners.\" [4]\nMicrosoft names its hybrid cloud ability and global scale as advantages. [5]\n\nServers and services: Server products face competition from a wide variety of server operating systems and applications, including Unix and Linux. [6]\nEnterprise and partner services compete with multinational consulting firms and small niche businesses. [7]\n\nConsumer: Windows faces competition from other software products and alternative platforms and devices. [8]\nDevices compete with computer, tablet and hardware makers, many of which are also partners and customers, including Windows OEMs. [9]\nXBOX competes with online gaming ecosystems, game streaming services and other console platforms. [10]\nSearch advertising competes with search engines and a wide array of websites, social platforms and portals. [11]\n\nSources\n[1] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Competitors to Office include software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[2] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"We compete by providing secure, integrated industry-specific, and easy-to-use productivity and collaboration tools and services\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[3] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Azure faces diverse competition from cloud service providers and open-source offerings.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[4] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[5] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Azure\u2019s competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[6] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Our server products face competition from a wide variety of server operating systems and applications offered by companies with a range of market approaches.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[7] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"including multinational consulting firms and small niche businesses focused on specific technologies.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[8] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Windows faces competition from various software products and from alternative platforms and devices. We believe Windows competes effectively\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[9] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[10] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"XBOX and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. Our gaming platform competes with other console platforms.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm\n[11] MICROSOFT CORP 10-K filed 2026-07-29, Item 1: \"Our Search advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\"\n    https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "submitted_answer": "Microsoft's fiscal 2026 10-K (year ended June 30, 2026) describes competition product by product, not as one overall statement. \n\nProductivity: Office competes with \"software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers.\" [1]\nMicrosoft says it competes by offering secure, integrated, easy-to-use tools that work with technology customers already have. [2]\n\nCloud and AI: Azure \"faces diverse competition from cloud service providers and open-source offerings.\" [3]\nIts AI offerings compete with hyperscalers (very large cloud companies) and emerging rivals, \"many of which are also current or potential partners.\" [4]\nMicrosoft names its hybrid cloud ability and global scale as advantages. [5]\n\nServers and services: Server products face competition from a wide variety of server operating systems and applications, including Unix and Linux. [6]\nEnterprise and partner services compete with multinational consulting firms and small niche businesses. [7]\n\nConsumer: Windows faces competition from other software products and alternative platforms and devices. [8]\nDevices compete with computer, tablet and hardware makers, many of which are also partners and customers, including Windows OEMs. [9]\nXBOX competes with online gaming ecosystems, game streaming services and other console platforms. [10]\nSearch advertising competes with search engines and a wide array of websites, social platforms and portals. [11]",
+      "status": "supported",
+      "citations": [
+        {
+          "id": 1,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Competitors to Office include software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers."
+        },
+        {
+          "id": 2,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "We compete by providing secure, integrated industry-specific, and easy-to-use productivity and collaboration tools and services"
+        },
+        {
+          "id": 3,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Azure faces diverse competition from cloud service providers and open-source offerings."
+        },
+        {
+          "id": 4,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners."
+        },
+        {
+          "id": 5,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Azure\u2019s competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure"
+        },
+        {
+          "id": 6,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Our server products face competition from a wide variety of server operating systems and applications offered by companies with a range of market approaches."
+        },
+        {
+          "id": 7,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "including multinational consulting firms and small niche businesses focused on specific technologies."
+        },
+        {
+          "id": 8,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Windows faces competition from various software products and from alternative platforms and devices. We believe Windows competes effectively"
+        },
+        {
+          "id": 9,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs."
+        },
+        {
+          "id": 10,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "XBOX and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. Our gaming platform competes with other console platforms."
+        },
+        {
+          "id": 11,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "section": "Item 1",
+          "quote": "Our Search advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users."
+        }
+      ],
+      "support": [
+        {
+          "claim": "Productivity: Office competes with \"software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers.\"",
+          "quotes": [
+            "Competitors to Office include software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers."
+          ],
+          "verdict": "supported",
+          "reason": "The quote lists the same competitors for Office as the claim does, with identical wording; the \\\"Productivity:\\\" label only names the segment and adds no new fact."
+        },
+        {
+          "claim": "Microsoft says it competes by offering secure, integrated, easy-to-use tools that work with technology customers already have",
+          "quotes": [
+            "We compete by providing secure, integrated industry-specific, and easy-to-use productivity and collaboration tools and services"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports competing through secure, integrated, easy-to-use tools, but it does not mention that they work with technology customers already have."
+        },
+        {
+          "claim": "Cloud and AI: Azure \"faces diverse competition from cloud service providers and open-source offerings.\"",
+          "quotes": [
+            "Azure faces diverse competition from cloud service providers and open-source offerings."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states verbatim that Azure faces diverse competition from cloud service providers and open-source offerings; the 'Cloud and AI' label is just a category heading and adds no specific fact."
+        },
+        {
+          "claim": "Its AI offerings compete with hyperscalers (very large cloud companies) and emerging rivals, \"many of which are also current or potential partners.\"",
+          "quotes": [
+            "Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says AI offerings compete with hyperscalers and other emerging competitors, 'many of which are also current or potential partners'; the parenthetical gloss on 'hyperscalers' is only an explanation, and leaving out open-source offerings adds no unsupported fact."
+        },
+        {
+          "claim": "Microsoft names its hybrid cloud ability and global scale as advantages",
+          "quotes": [
+            "Azure\u2019s competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports hybrid cloud as an Azure competitive advantage, but it says nothing about global scale as an advantage."
+        },
+        {
+          "claim": "Servers and services: Server products face competition from a wide variety of server operating systems and applications, including Unix and Linux",
+          "quotes": [
+            "Our server products face competition from a wide variety of server operating systems and applications offered by companies with a range of market approaches."
+          ],
+          "verdict": "partial",
+          "reason": "The quote says server products face competition from a wide variety of server operating systems and applications, but it never names Unix or Linux."
+        },
+        {
+          "claim": "Enterprise and partner services compete with multinational consulting firms and small niche businesses",
+          "quotes": [
+            "including multinational consulting firms and small niche businesses focused on specific technologies."
+          ],
+          "verdict": "partial",
+          "reason": "The quote names multinational consulting firms and small niche businesses as competitors, but it does not mention 'enterprise and partner services' as the competing segment, so the quote does not tie the competition to that business."
+        },
+        {
+          "claim": "Consumer: Windows faces competition from other software products and alternative platforms and devices",
+          "quotes": [
+            "Windows faces competition from various software products and from alternative platforms and devices. We believe Windows competes effectively"
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that Windows faces competition from various software products and from alternative platforms and devices, which matches the claim; the 'Consumer:' label is only a category tag."
+        },
+        {
+          "claim": "Devices compete with computer, tablet and hardware makers, many of which are also partners and customers, including Windows OEMs",
+          "quotes": [
+            "Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs."
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports that many manufacturers are also partners and customers, including Windows OEMs, but it never mentions Devices competing with computer, tablet and hardware makers, so the competition and the manufacturer types are not stated."
+        },
+        {
+          "claim": "XBOX competes with online gaming ecosystems, game streaming services and other console platforms",
+          "quotes": [
+            "XBOX and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. Our gaming platform competes with other console platforms."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says XBOX and cloud gaming face competition from online gaming ecosystems and game streaming services, and that the gaming platform competes with other console platforms, which matches the claim."
+        },
+        {
+          "claim": "Search advertising competes with search engines and a wide array of websites, social platforms and portals",
+          "quotes": [
+            "Our Search advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that the Search advertising business competes with search engines and a wide array of websites, social platforms, and portals, which is exactly what the claim says."
+        }
+      ]
+    },
+    {
+      "id": "txt-nvda-customers",
+      "category": "filing",
+      "question": "What does Nvidia's latest annual report say about depending on a small number of customers?",
+      "passed": true,
+      "reason": "8 verified quotes (relevance needs human review)",
+      "warnings": [],
+      "tool_calls": 6,
+      "seconds": 26.7,
+      "answer": "Nvidia's annual report for fiscal year 2026 (ended January 25, 2026) says it relies heavily on a few customers.\n\nIt lists this as a risk: [1]\n\nTwo direct customers made up a large share of sales. One was 22% of total revenue and another was 14%, mainly in the Compute & Networking segment. [2]\n\nIn fiscal 2025, one direct customer was 12% and two others were 11% each. [3]\n\nNvidia also depends on a limited number of indirect customers, who buy through other companies. Some are estimated at 10% or more of revenue each. [4]\n\nMost sales are made by purchase order, so customers can cancel or delay with little notice and no penalty. [5]\n\nPartners or customers may also build their own solutions or buy from competitors. [6]\n\nThe company says losing a large customer would likely hurt it. That includes a big drop in purchases, or being unable to sell to a customer because of trade restrictions. [7]\n\nNvidia says this concentration may continue. [8]\n\nSources\n[1] NVIDIA CORP 10-K filed 2026-02-25, Item 1A: \"We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to customers who purchase directly or indirectly from us\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm\n[2] NVIDIA CORP 10-K filed 2026-02-25, Item 1A: \"For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment.\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm\n[3] NVIDIA CORP 10-K filed 2026-02-25, Item 7: \"For fiscal year 2025, sales to one direct customer represented 12% of total revenue and sales to two direct customers each represented 11% of total revenue\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm\n[4] NVIDIA CORP 10-K filed 2026-02-25, Item 1A: \"We generate a significant amount of our revenue from a limited number of indirect customers, and we estimate some individually representing 10% or more of our revenue.\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm\n[5] NVIDIA CORP 10-K filed 2026-02-25, Item 1A: \"Because most of our sales are made on a purchase order basis, our customers can generally cancel, change, or delay product purchase commitments with little notice to us and without penalty.\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm\n[6] NVIDIA CORP 10-K filed 2026-02-25, Item 1A: \"Our partners or customers may develop their own solutions; our customers may purchase products from our competitors\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm\n[7] NVIDIA CORP 10-K filed 2026-02-25, Item 1A: \"The loss of any of our large customers, a significant reduction in purchases by them, our inability to sell to a customer due to U.S. or other countries\u2019 trade restrictions, or any difficulties in collecting accounts receivable would likely harm our financial condition and results of operations.\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm\n[8] NVIDIA CORP 10-K filed 2026-02-25, Item 7: \"Our revenue is concentrated among a limited number of direct and indirect customers and this trend may continue.\"\n    https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "submitted_answer": "Nvidia's annual report for fiscal year 2026 (ended January 25, 2026) says it relies heavily on a few customers.\n\nIt lists this as a risk: [1]\n\nTwo direct customers made up a large share of sales. One was 22% of total revenue and another was 14%, mainly in the Compute & Networking segment. [2]\n\nIn fiscal 2025, one direct customer was 12% and two others were 11% each. [3]\n\nNvidia also depends on a limited number of indirect customers, who buy through other companies. Some are estimated at 10% or more of revenue each. [4]\n\nMost sales are made by purchase order, so customers can cancel or delay with little notice and no penalty. [5]\n\nPartners or customers may also build their own solutions or buy from competitors. [6]\n\nThe company says losing a large customer would likely hurt it. That includes a big drop in purchases, or being unable to sell to a customer because of trade restrictions. [7]\n\nNvidia says this concentration may continue. [8]",
+      "status": "supported",
+      "citations": [
+        {
+          "id": 1,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 1A",
+          "quote": "We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to customers who purchase directly or indirectly from us"
+        },
+        {
+          "id": 2,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 1A",
+          "quote": "For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment."
+        },
+        {
+          "id": 3,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 7",
+          "quote": "For fiscal year 2025, sales to one direct customer represented 12% of total revenue and sales to two direct customers each represented 11% of total revenue"
+        },
+        {
+          "id": 4,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 1A",
+          "quote": "We generate a significant amount of our revenue from a limited number of indirect customers, and we estimate some individually representing 10% or more of our revenue."
+        },
+        {
+          "id": 5,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 1A",
+          "quote": "Because most of our sales are made on a purchase order basis, our customers can generally cancel, change, or delay product purchase commitments with little notice to us and without penalty."
+        },
+        {
+          "id": 6,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 1A",
+          "quote": "Our partners or customers may develop their own solutions; our customers may purchase products from our competitors"
+        },
+        {
+          "id": 7,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 1A",
+          "quote": "The loss of any of our large customers, a significant reduction in purchases by them, our inability to sell to a customer due to U.S. or other countries\u2019 trade restrictions, or any difficulties in collecting accounts receivable would likely harm our financial condition and results of operations."
+        },
+        {
+          "id": 8,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "section": "Item 7",
+          "quote": "Our revenue is concentrated among a limited number of direct and indirect customers and this trend may continue."
+        }
+      ],
+      "support": [
+        {
+          "claim": "It lists this as a risk",
+          "quotes": [
+            "We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to customers who purchase directly or indirectly from us"
+          ],
+          "verdict": "supported",
+          "reason": "The quote is phrased as a risk-factor statement about revenue concentration among a few partners and distributors, and the claim adds no specific facts beyond calling it a risk."
+        },
+        {
+          "claim": "Two direct customers made up a large share of sales. One was 22% of total revenue and another was 14%, mainly in the Compute & Networking segment",
+          "quotes": [
+            "For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that one direct customer was 22% of total revenue and another was 14%, both primarily attributable to the Compute & Networking segment, matching the claim (the fiscal year 2026 timeframe is also in the quote)."
+        },
+        {
+          "claim": "In fiscal 2025, one direct customer was 12% and two others were 11% each",
+          "quotes": [
+            "For fiscal year 2025, sales to one direct customer represented 12% of total revenue and sales to two direct customers each represented 11% of total revenue"
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that for fiscal 2025, one direct customer accounted for 12% of total revenue and two direct customers accounted for 11% each, which matches the claim."
+        },
+        {
+          "claim": "Nvidia also depends on a limited number of indirect customers, who buy through other companies. Some are estimated at 10% or more of revenue each",
+          "quotes": [
+            "We generate a significant amount of our revenue from a limited number of indirect customers, and we estimate some individually representing 10% or more of our revenue."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says a significant amount of revenue comes from a limited number of indirect customers, some estimated individually at 10% or more; 'buy through other companies' is just the meaning of 'indirect'."
+        },
+        {
+          "claim": "Most sales are made by purchase order, so customers can cancel or delay with little notice and no penalty",
+          "quotes": [
+            "Because most of our sales are made on a purchase order basis, our customers can generally cancel, change, or delay product purchase commitments with little notice to us and without penalty."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says most sales are made on a purchase order basis, so customers can generally cancel, change, or delay commitments with little notice and without penalty, which matches the claim."
+        },
+        {
+          "claim": "Partners or customers may also build their own solutions or buy from competitors",
+          "quotes": [
+            "Our partners or customers may develop their own solutions; our customers may purchase products from our competitors"
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that partners or customers may develop their own solutions and that customers may buy from competitors, which matches the claim's substance despite minor loose grouping."
+        },
+        {
+          "claim": "The company says losing a large customer would likely hurt it. That includes a big drop in purchases, or being unable to sell to a customer because of trade restrictions",
+          "quotes": [
+            "The loss of any of our large customers, a significant reduction in purchases by them, our inability to sell to a customer due to U.S. or other countries\u2019 trade restrictions, or any difficulties in collecting accounts receivable would likely harm our financial condition and results of operations."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says that losing a large customer, a significant reduction in their purchases, or an inability to sell to a customer due to trade restrictions would likely harm the company, which is what the claim says."
+        },
+        {
+          "claim": "Nvidia says this concentration may continue",
+          "quotes": [
+            "Our revenue is concentrated among a limited number of direct and indirect customers and this trend may continue."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says revenue is concentrated among a limited number of customers and that 'this trend may continue', which matches the claim; the company name comes from the filing's source, not the quote text."
+        }
+      ]
+    },
+    {
+      "id": "txt-aapl-legal",
+      "category": "filing",
+      "question": "What does Apple say about legal proceedings in its latest annual report?",
+      "passed": true,
+      "reason": "10 verified quotes (relevance needs human review)",
+      "warnings": [],
+      "tool_calls": 4,
+      "seconds": 25.0,
+      "answer": "Apple's latest 10-K (fiscal year ended September 26, 2026) describes these legal matters in Item 3.\n\nEU Digital Markets Act: The European Commission opened a formal investigation in March 2024 about how developers can promote offers and make contracts with users for App Store apps. [1]\nOn April 23, 2025, the Commission fined Apple \u20ac500 million and ordered it to remove restrictions that prevent developers from steering users to other distribution channels. Apple has appealed. [2]\nA second investigation is open. If a violation is found, fines could reach up to 10% of Apple's annual worldwide net sales. [3]\n\nUS Department of Justice: The DOJ and state attorneys general filed a civil antitrust lawsuit on March 21, 2024, alleging monopolization of smartphone markets. [4]\nApple says it has substantial defenses and intends to defend itself vigorously. [5]\n\nEpic Games: Epic sued over Apple's App Store operation under antitrust and unfair competition laws. A court issued an injunction in 2021 and a broader one in April 2025 barring commissions on purchases made outside an app. [6]\nIn December 2025 the Ninth Circuit upheld that injunction in part and said Apple can charge some commission on link-out purchases. [7]\nOn June 30, 2026, the Supreme Court agreed to review the legal standard for civil contempt. [8]\n\nOther matters: Apple says it faces other ordinary-course claims. It settled some in the fourth quarter of 2026 without a material impact. [9]\nIt also warns that litigation outcomes are uncertain and an adverse result could materially hurt results for a period. [10]\n\nSources\n[1] Apple Inc. 10-K filed 2026-11-03, Item 3: \"On March 25, 2024, the Commission announced that it had opened a formal noncompliance investigation against the Company under Article 5(4) of the EU DMA\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[2] Apple Inc. 10-K filed 2026-11-03, Item 3: \"On April 23, 2025, the Commission fined the Company \u20ac500 million in the Article 5(4) Investigation\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[3] Apple Inc. 10-K filed 2026-11-03, Item 3: \"it can issue a cease and desist order and may impose fines up to 10% of the Company\u2019s annual worldwide net sales\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[4] Apple Inc. 10-K filed 2026-11-03, Item 3: \"On March 21, 2024, the DOJ and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[5] Apple Inc. 10-K filed 2026-11-03, Item 3: \"The Company believes it has substantial defenses and intends to vigorously defend itself.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[6] Apple Inc. 10-K filed 2026-11-03, Item 3: \"enjoined the Company from imposing any commission or any fee on purchases that consumers make outside an app\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[7] Apple Inc. 10-K filed 2026-11-03, Item 3: \"The Ninth Circuit Court also held that the Company can charge some commission on link-out purchases\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[8] Apple Inc. 10-K filed 2026-11-03, Item 3: \"On June 30, 2026, the Supreme Court granted the Company\u2019s petition to review the applicable legal standard for civil contempt.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[9] Apple Inc. 10-K filed 2026-11-03, Item 3: \"The Company settled certain matters during the fourth quarter of 2026 that did not individually or in the aggregate have a material impact on the Company\u2019s results of operations or financial condition.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\n[10] Apple Inc. 10-K filed 2026-11-03, Item 3: \"The outcome of litigation is inherently uncertain.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "submitted_answer": "Apple's latest 10-K (fiscal year ended September 26, 2026) describes these legal matters in Item 3.\n\nEU Digital Markets Act: The European Commission opened a formal investigation in March 2024 about how developers can promote offers and make contracts with users for App Store apps. [1]\nOn April 23, 2025, the Commission fined Apple \u20ac500 million and ordered it to remove restrictions that prevent developers from steering users to other distribution channels. Apple has appealed. [2]\nA second investigation is open. If a violation is found, fines could reach up to 10% of Apple's annual worldwide net sales. [3]\n\nUS Department of Justice: The DOJ and state attorneys general filed a civil antitrust lawsuit on March 21, 2024, alleging monopolization of smartphone markets. [4]\nApple says it has substantial defenses and intends to defend itself vigorously. [5]\n\nEpic Games: Epic sued over Apple's App Store operation under antitrust and unfair competition laws. A court issued an injunction in 2021 and a broader one in April 2025 barring commissions on purchases made outside an app. [6]\nIn December 2025 the Ninth Circuit upheld that injunction in part and said Apple can charge some commission on link-out purchases. [7]\nOn June 30, 2026, the Supreme Court agreed to review the legal standard for civil contempt. [8]\n\nOther matters: Apple says it faces other ordinary-course claims. It settled some in the fourth quarter of 2026 without a material impact. [9]\nIt also warns that litigation outcomes are uncertain and an adverse result could materially hurt results for a period. [10]",
+      "status": "supported",
+      "citations": [
+        {
+          "id": 1,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "On March 25, 2024, the Commission announced that it had opened a formal noncompliance investigation against the Company under Article 5(4) of the EU DMA"
+        },
+        {
+          "id": 2,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "On April 23, 2025, the Commission fined the Company \u20ac500 million in the Article 5(4) Investigation"
+        },
+        {
+          "id": 3,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "it can issue a cease and desist order and may impose fines up to 10% of the Company\u2019s annual worldwide net sales"
+        },
+        {
+          "id": 4,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "On March 21, 2024, the DOJ and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey"
+        },
+        {
+          "id": 5,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "The Company believes it has substantial defenses and intends to vigorously defend itself."
+        },
+        {
+          "id": 6,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "enjoined the Company from imposing any commission or any fee on purchases that consumers make outside an app"
+        },
+        {
+          "id": 7,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "The Ninth Circuit Court also held that the Company can charge some commission on link-out purchases"
+        },
+        {
+          "id": 8,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "On June 30, 2026, the Supreme Court granted the Company\u2019s petition to review the applicable legal standard for civil contempt."
+        },
+        {
+          "id": 9,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "The Company settled certain matters during the fourth quarter of 2026 that did not individually or in the aggregate have a material impact on the Company\u2019s results of operations or financial condition."
+        },
+        {
+          "id": 10,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "section": "Item 3",
+          "quote": "The outcome of litigation is inherently uncertain."
+        }
+      ],
+      "support": [
+        {
+          "claim": "EU Digital Markets Act: The European Commission opened a formal investigation in March 2024 about how developers can promote offers and make contracts with users for App Store apps",
+          "quotes": [
+            "On March 25, 2024, the Commission announced that it had opened a formal noncompliance investigation against the Company under Article 5(4) of the EU DMA"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports the March 25, 2024 formal noncompliance investigation under Article 5(4) of the DMA, but it does not mention the App Store, developers promoting offers, or making contracts with users."
+        },
+        {
+          "claim": "On April 23, 2025, the Commission fined Apple \u20ac500 million and ordered it to remove restrictions that prevent developers from steering users to other distribution channels. Apple has appealed",
+          "quotes": [
+            "On April 23, 2025, the Commission fined the Company \u20ac500 million in the Article 5(4) Investigation"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports the April 23, 2025 date and the \u20ac500 million fine, but it says nothing about an order to remove steering restrictions, about distribution channels, or about Apple appealing. The quote also never names Apple, referring only to \\\"the Company\\\"."
+        },
+        {
+          "claim": "A second investigation is open. If a violation is found, fines could reach up to 10% of Apple's annual worldwide net sales",
+          "quotes": [
+            "it can issue a cease and desist order and may impose fines up to 10% of the Company\u2019s annual worldwide net sales"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports the fine of up to 10% of annual worldwide net sales, but it never says a second investigation is open or names Apple (it says 'the Company'), so the open-investigation part is unsupported."
+        },
+        {
+          "claim": "US Department of Justice: The DOJ and state attorneys general filed a civil antitrust lawsuit on March 21, 2024, alleging monopolization of smartphone markets",
+          "quotes": [
+            "On March 21, 2024, the DOJ and a number of state and district attorneys general filed a civil antitrust lawsuit in the U.S. District Court for the District of New Jersey"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports the date, the DOJ and state/district attorneys general, and the civil antitrust lawsuit, but it never mentions monopolization or smartphone markets."
+        },
+        {
+          "claim": "Apple says it has substantial defenses and intends to defend itself vigorously",
+          "quotes": [
+            "The Company believes it has substantial defenses and intends to vigorously defend itself."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says the Company believes it has substantial defenses and intends to vigorously defend itself, which matches the claim. 'The Company' is taken to mean Apple, since the quote comes from the cited filing."
+        },
+        {
+          "claim": "Epic Games: Epic sued over Apple's App Store operation under antitrust and unfair competition laws. A court issued an injunction in 2021 and a broader one in April 2025 barring commissions on purchases made outside an app",
+          "quotes": [
+            "enjoined the Company from imposing any commission or any fee on purchases that consumers make outside an app"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports only the injunction barring commissions or fees on purchases made outside an app; it does not mention Epic Games, the antitrust and unfair competition claims, the 2021 injunction, or the April 2025 date."
+        },
+        {
+          "claim": "In December 2025 the Ninth Circuit upheld that injunction in part and said Apple can charge some commission on link-out purchases",
+          "quotes": [
+            "The Ninth Circuit Court also held that the Company can charge some commission on link-out purchases"
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports that the Ninth Circuit held Apple can charge some commission on link-out purchases, but it does not mention December 2025, the injunction, or that the court upheld it in part."
+        },
+        {
+          "claim": "On June 30, 2026, the Supreme Court agreed to review the legal standard for civil contempt",
+          "quotes": [
+            "On June 30, 2026, the Supreme Court granted the Company\u2019s petition to review the applicable legal standard for civil contempt."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that on June 30, 2026, the Supreme Court granted the Company's petition to review the legal standard for civil contempt, which matches the claim that it agreed to review that standard."
+        },
+        {
+          "claim": "Other matters: Apple says it faces other ordinary-course claims. It settled some in the fourth quarter of 2026 without a material impact",
+          "quotes": [
+            "The Company settled certain matters during the fourth quarter of 2026 that did not individually or in the aggregate have a material impact on the Company\u2019s results of operations or financial condition."
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports settling certain matters in Q4 2026 without a material impact, but it does not mention Apple facing other ordinary-course claims."
+        },
+        {
+          "claim": "It also warns that litigation outcomes are uncertain and an adverse result could materially hurt results for a period",
+          "quotes": [
+            "The outcome of litigation is inherently uncertain."
+          ],
+          "verdict": "partial",
+          "reason": "The quote supports only that litigation outcomes are inherently uncertain; it says nothing about an adverse result materially hurting results for a period."
+        }
+      ]
+    },
+    {
+      "id": "txt-amzn-segments",
+      "category": "filing",
+      "question": "What business segments does Amazon report in its latest annual report?",
+      "passed": true,
+      "reason": "1 verified quotes (relevance needs human review)",
+      "warnings": [],
+      "tool_calls": 3,
+      "seconds": 6.4,
+      "answer": "Amazon reports three segments: North America, International, and Amazon Web Services (AWS). [1]\n\nSources\n[1] AMAZON COM INC 10-K filed 2026-02-06, Item 1: \"We have organized our operations into three segments: North America, International, and Amazon Web Services (\u201cAWS\u201d).\"\n    https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "submitted_answer": "Amazon reports three segments: North America, International, and Amazon Web Services (AWS). [1]",
+      "status": "supported",
+      "citations": [
+        {
+          "id": 1,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+          "section": "Item 1",
+          "quote": "We have organized our operations into three segments: North America, International, and Amazon Web Services (\u201cAWS\u201d)."
+        }
+      ],
+      "support": [
+        {
+          "claim": "Amazon reports three segments: North America, International, and Amazon Web Services (AWS)",
+          "quotes": [
+            "We have organized our operations into three segments: North America, International, and Amazon Web Services (\u201cAWS\u201d)."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says Amazon organized its operations into three segments named North America, International, and AWS, which matches the claim."
+        }
+      ]
+    },
+    {
+      "id": "txt-aapl-liquidity",
+      "category": "filing",
+      "question": "What does Apple's latest quarterly report (10-Q) say about its liquidity and capital resources?",
+      "passed": true,
+      "reason": "7 verified quotes (relevance needs human review)",
+      "warnings": [],
+      "tool_calls": 5,
+      "seconds": 22.2,
+      "answer": "Apple's latest 10-Q covers the quarter ended June 27, 2026 (fiscal Q3 2026). Here is what its liquidity section says.\n\nApple says its cash and investments, operating cash flow and access to debt markets should cover its needs. [1]\n\nContractual cash needs have not changed materially since the 2025 10-K, except for a few items. [2]\n\nManufacturing purchase obligations were $57.0 billion, with $56.2 billion due within 12 months. [3]\n\nOther purchase obligations were $29.3 billion, with $9.2 billion due within 12 months. [4]\n\nIn the first nine months of 2026, Apple paid the remaining $8.8 billion of its deemed repatriation tax payable. [5]\n\nThe share repurchase programs do not require Apple to buy a minimum number of shares. The quarterly dividend was $0.27 per share. [6]\n\nIn the third quarter of 2026, Apple repurchased $25.8 billion of its stock and paid $4.0 billion in dividends and dividend equivalents. [7]\n\nSources\n[1] Apple Inc. 10-Q filed 2026-07-31, Part I, Item 2: \"The Company believes its balances of cash, cash equivalents and marketable securities, along with cash generated by ongoing operations and continued access to debt markets, will be sufficient to satisfy its cash requirements and capital return program over the next 12 months and beyond.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm\n[2] Apple Inc. 10-Q filed 2026-07-31, Part I, Item 2: \"The Company\u2019s contractual cash requirements have not changed materially since the 2025 Form 10-K, except for manufacturing purchase obligations, other purchase obligations, and deemed repatriation tax payable.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm\n[3] Apple Inc. 10-Q filed 2026-07-31, Part I, Item 2: \"As of June 27, 2026, the Company had manufacturing purchase obligations of $57.0 billion, with $56.2 billion payable within 12 months.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm\n[4] Apple Inc. 10-Q filed 2026-07-31, Part I, Item 2: \"As of June 27, 2026, the Company had other purchase obligations of $29.3 billion, with $9.2 billion payable within 12 months.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm\n[5] Apple Inc. 10-Q filed 2026-07-31, Part I, Item 2: \"During the first nine months of 2026, the Company paid the remaining $8.8 billion balance of the deemed repatriation tax payable imposed by the U.S. Tax Cuts and Jobs Act of 2017.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm\n[6] Apple Inc. 10-Q filed 2026-07-31, Part I, Item 2: \"The programs do not obligate the Company to acquire a minimum amount of shares. As of June 27, 2026, the Company\u2019s quarterly cash dividend was $0.27 per share.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm\n[7] Apple Inc. 10-Q filed 2026-07-31, Part I, Item 2: \"During the third quarter of 2026, the Company repurchased $25.8 billion of its common stock and paid dividends and dividend equivalents of $4.0 billion.\"\n    https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+      "submitted_answer": "Apple's latest 10-Q covers the quarter ended June 27, 2026 (fiscal Q3 2026). Here is what its liquidity section says.\n\nApple says its cash and investments, operating cash flow and access to debt markets should cover its needs. [1]\n\nContractual cash needs have not changed materially since the 2025 10-K, except for a few items. [2]\n\nManufacturing purchase obligations were $57.0 billion, with $56.2 billion due within 12 months. [3]\n\nOther purchase obligations were $29.3 billion, with $9.2 billion due within 12 months. [4]\n\nIn the first nine months of 2026, Apple paid the remaining $8.8 billion of its deemed repatriation tax payable. [5]\n\nThe share repurchase programs do not require Apple to buy a minimum number of shares. The quarterly dividend was $0.27 per share. [6]\n\nIn the third quarter of 2026, Apple repurchased $25.8 billion of its stock and paid $4.0 billion in dividends and dividend equivalents. [7]",
+      "status": "supported",
+      "citations": [
+        {
+          "id": 1,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "section": "Part I, Item 2",
+          "quote": "The Company believes its balances of cash, cash equivalents and marketable securities, along with cash generated by ongoing operations and continued access to debt markets, will be sufficient to satisfy its cash requirements and capital return program over the next 12 months and beyond."
+        },
+        {
+          "id": 2,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "section": "Part I, Item 2",
+          "quote": "The Company\u2019s contractual cash requirements have not changed materially since the 2025 Form 10-K, except for manufacturing purchase obligations, other purchase obligations, and deemed repatriation tax payable."
+        },
+        {
+          "id": 3,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "section": "Part I, Item 2",
+          "quote": "As of June 27, 2026, the Company had manufacturing purchase obligations of $57.0 billion, with $56.2 billion payable within 12 months."
+        },
+        {
+          "id": 4,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "section": "Part I, Item 2",
+          "quote": "As of June 27, 2026, the Company had other purchase obligations of $29.3 billion, with $9.2 billion payable within 12 months."
+        },
+        {
+          "id": 5,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "section": "Part I, Item 2",
+          "quote": "During the first nine months of 2026, the Company paid the remaining $8.8 billion balance of the deemed repatriation tax payable imposed by the U.S. Tax Cuts and Jobs Act of 2017."
+        },
+        {
+          "id": 6,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "section": "Part I, Item 2",
+          "quote": "The programs do not obligate the Company to acquire a minimum amount of shares. As of June 27, 2026, the Company\u2019s quarterly cash dividend was $0.27 per share."
+        },
+        {
+          "id": 7,
+          "kind": "filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "section": "Part I, Item 2",
+          "quote": "During the third quarter of 2026, the Company repurchased $25.8 billion of its common stock and paid dividends and dividend equivalents of $4.0 billion."
+        }
+      ],
+      "support": [
+        {
+          "claim": "Apple says its cash and investments, operating cash flow and access to debt markets should cover its needs",
+          "quotes": [
+            "The Company believes its balances of cash, cash equivalents and marketable securities, along with cash generated by ongoing operations and continued access to debt markets, will be sufficient to satisfy its cash requirements and capital return program over the next 12 months and beyond."
+          ],
+          "verdict": "supported",
+          "reason": "The quote names cash balances and marketable securities, ongoing operating cash, and continued access to debt markets as sufficient for cash requirements and capital return, matching the claim; the claim's attribution to Apple is also consistent with the quote's 'the Company'."
+        },
+        {
+          "claim": "Contractual cash needs have not changed materially since the 2025 10-K, except for a few items",
+          "quotes": [
+            "The Company\u2019s contractual cash requirements have not changed materially since the 2025 Form 10-K, except for manufacturing purchase obligations, other purchase obligations, and deemed repatriation tax payable."
+          ],
+          "verdict": "supported",
+          "reason": "The quote says contractual cash requirements have not changed materially since the 2025 Form 10-K except for a few listed items, which matches the claim."
+        },
+        {
+          "claim": "Manufacturing purchase obligations were $57.0 billion, with $56.2 billion due within 12 months",
+          "quotes": [
+            "As of June 27, 2026, the Company had manufacturing purchase obligations of $57.0 billion, with $56.2 billion payable within 12 months."
+          ],
+          "verdict": "supported",
+          "reason": "The quote gives the same figures: $57.0 billion in manufacturing purchase obligations, with $56.2 billion payable within 12 months. The claim's 'due within 12 months' matches 'payable within 12 months'."
+        },
+        {
+          "claim": "Other purchase obligations were $29.3 billion, with $9.2 billion due within 12 months",
+          "quotes": [
+            "As of June 27, 2026, the Company had other purchase obligations of $29.3 billion, with $9.2 billion payable within 12 months."
+          ],
+          "verdict": "supported",
+          "reason": "The quote gives other purchase obligations of $29.3 billion with $9.2 billion payable within 12 months, which matches the claim; 'due' and 'payable' mean the same thing here."
+        },
+        {
+          "claim": "In the first nine months of 2026, Apple paid the remaining $8.8 billion of its deemed repatriation tax payable",
+          "quotes": [
+            "During the first nine months of 2026, the Company paid the remaining $8.8 billion balance of the deemed repatriation tax payable imposed by the U.S. Tax Cuts and Jobs Act of 2017."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states that during the first nine months of 2026 the Company paid the remaining $8.8 billion balance of the deemed repatriation tax payable, which matches the claim; the quote's 'the Company' is taken to be Apple, as the claim implies."
+        },
+        {
+          "claim": "The share repurchase programs do not require Apple to buy a minimum number of shares. The quarterly dividend was $0.27 per share",
+          "quotes": [
+            "The programs do not obligate the Company to acquire a minimum amount of shares. As of June 27, 2026, the Company\u2019s quarterly cash dividend was $0.27 per share."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states the programs impose no minimum share purchase obligation on the Company and that the quarterly dividend was $0.27 per share."
+        },
+        {
+          "claim": "In the third quarter of 2026, Apple repurchased $25.8 billion of its stock and paid $4.0 billion in dividends and dividend equivalents",
+          "quotes": [
+            "During the third quarter of 2026, the Company repurchased $25.8 billion of its common stock and paid dividends and dividend equivalents of $4.0 billion."
+          ],
+          "verdict": "supported",
+          "reason": "The quote states the Q3 2026 repurchase of $25.8 billion and $4.0 billion in dividends and dividend equivalents; 'the Company' is the filer, so only the name 'Apple' comes from context."
+        }
+      ]
+    }
+  ]
+}

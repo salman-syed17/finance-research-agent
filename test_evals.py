@@ -128,6 +128,68 @@ def test_summarize():
     assert "figure" in text and "1/2" in text and "TOTAL" in text and "2/3" in text
 
 
+def test_claim_units_attach_quotes_to_the_right_sentences():
+    answer = (
+        "Most manufacturing is done outside the U.S. [1] It also lists competition [2]. "
+        "Revenue was $5 million [3].\n- Supply risk. [1][2]\n\nSources\n[1] Apple ... [9]"
+    )
+    citations = [
+        {"id": 1, "kind": "filing", "quote": "Q one"},
+        {"id": 2, "kind": "filing", "quote": "Q two"},
+        {"id": 3, "kind": "data", "fact_id": "x"},
+    ]
+    units = evals.claim_units(answer, citations)
+    assert [u["claim"].rstrip(".") for u in units] == [
+        "Most manufacturing is done outside the U.S",
+        "It also lists competition",
+        "Supply risk",
+    ]
+    assert [u["quotes"] for u in units] == [["Q one"], ["Q two"], ["Q one", "Q two"]]
+
+
+def test_marker_after_full_stop_stays_with_its_sentence():
+    units = evals.claim_units("It lists risks. [1] Another point. [2]",
+                              [{"id": 1, "quote": "A"}, {"id": 2, "quote": "B"}])
+    assert [(u["claim"], u["quotes"]) for u in units] == [("It lists risks", ["A"]), ("Another point", ["B"])]
+
+
+def test_one_marker_covers_everything_since_the_last_marker():
+    answer = "The Commission fined Apple. Apple has appealed. The second probe continues. [1]"
+    units = evals.claim_units(answer, [{"id": 1, "quote": "fine quote"}])
+    assert len(units) == 1
+    assert "fined Apple" in units[0]["claim"] and "second probe" in units[0]["claim"]
+
+
+def test_parse_verdict():
+    assert evals.parse_verdict('{"verdict": "Partial", "reason": "r"}') == ("partial", "r")
+    assert evals.parse_verdict('Sure! {"verdict": "supported", "reason": "ok"}')[0] == "supported"
+    # a reply cut off in the middle of the JSON still has a readable verdict
+    cut = evals.parse_verdict('{"verdict":"supported","reason":"The quote says \'we may not be able')
+    assert cut[0] == "supported" and "may not be able" in cut[1]
+    assert evals.parse_verdict("no json here")[0] == "unjudged"
+    assert evals.parse_verdict('{"verdict": "maybe"}')[0] == "unjudged"
+
+
+def test_judge_units_and_summary():
+    replies = iter(['{"verdict": "supported", "reason": "ok"}', '{"verdict": "partial", "reason": "extra detail"}'])
+
+    class Messages:
+        prompts = []
+
+        def create(self, **kwargs):
+            Messages.prompts.append(kwargs["messages"][0]["content"])
+            return Block(content=[Block(type="text", text=next(replies))])
+
+    client = Block(messages=Messages())
+    units = [{"claim": "A fact", "quotes": ["quote a"]}, {"claim": "B fact and more", "quotes": ["quote b"]}]
+    judged = evals.judge_units(units, client=client)
+    assert [j["verdict"] for j in judged] == ["supported", "partial"]
+    assert "A fact" in Messages.prompts[0] and '"quote a"' in Messages.prompts[0]
+    text = evals.support_summary([{"id": "t1", "support": judged}])
+    assert "1/2 claims fully supported" in text and "[t1] partial: B fact and more" in text
+    assert evals.support_summary([{"id": "x"}]) == "  No claims were judged."
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":
